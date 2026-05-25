@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Events Meets World — Canterbury, UK</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#CC0000;--gold-l:#FF2222;--cream:#1A0000;--dark:#FFFFFF;--coal:#FFF0F0;--muted:#993333;--ease:cubic-bezier(.76,0,.24,1);}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Jost',sans-serif;background:var(--dark);color:var(--cream);overflow-x:hidden;}
+
+/* CURSOR */
+.cur{width:10px;height:10px;background:var(–gold);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .25s,height .25s;}
+.cur-r{width:34px;height:34px;border:1px solid rgba(204,0,0,.55);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:900;height:76px;padding:0 60px;display:flex;align-items:center;justify-content:space-between;transition:background .4s;}
+nav.sc{background:rgba(255,252,248,.97);backdrop-filter:blur(18px);box-shadow:0 1px 0 rgba(204,0,0,.12);}
+.logo{font-family:‘Cormorant Garamond’,serif;font-size:1.75rem;font-weight:300;letter-spacing:.08em;color:var(–gold-l);cursor:pointer;}
+.logo em{font-style:italic;color:var(–cream);}
+.nl{list-style:none;display:flex;align-items:center;gap:36px;}
+.nl a{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:#2A1A08;opacity:.75;cursor:pointer;position:relative;text-decoration:none;transition:opacity .3s;}
+.nl a::after{content:’’;position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(–gold);transition:width .4s var(–ease);}
+.nl a:hover,.nl a.act{opacity:1;}
+.nl a:hover::after,.nl a.act::after{width:100%;}
+.nl .cta{border:1px solid var(–gold);color:var(–gold)!important;padding:9px 22px;opacity:1!important;}
+.nl .cta:hover{background:#CC0000;color:#FFFFFF!important;}
+.nl .cta::after{display:none!important;}
+.hb{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px;}
+.hb span{display:block;width:22px;height:1px;background:var(–cream);transition:transform .4s,opacity .4s;}
+.hb.op span:nth-child(1){transform:translateY(6px) rotate(45deg);}
+.hb.op span:nth-child(2){opacity:0;}
+.hb.op span:nth-child(3){transform:translateY(-6px) rotate(-45deg);}
+.mob{display:none;position:fixed;top:76px;left:0;right:0;background:rgba(255,252,248,.99);backdrop-filter:blur(20px);padding:28px 40px;flex-direction:column;gap:20px;border-bottom:1px solid rgba(204,0,0,.15);z-index:899;}
+.mob.op{display:flex;}
+.mob a{font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:var(–cream);cursor:pointer;text-decoration:none;}
+
+/* PAGES */
+.pg{display:none;}
+.pg.act{display:block;}
+.pt{position:fixed;inset:0;background:var(–dark);z-index:800;pointer-events:none;opacity:0;transition:opacity .28s;}
+.pt.on{opacity:1;}
+
+/* SHARED */
+.stag{display:inline-flex;align-items:center;gap:10px;font-size:.65rem;letter-spacing:.3em;text-transform:uppercase;color:var(–gold);margin-bottom:14px;}
+.stag::before{content:’’;width:28px;height:1px;background:var(–gold);}
+.sh{font-family:‘Cormorant Garamond’,serif;font-size:clamp(2rem,4vw,3.4rem);font-weight:300;line-height:1.1;margin-bottom:14px;}
+.sh em{font-style:italic;color:var(–gold-l);}
+.sp{font-size:.92rem;font-weight:300;line-height:1.85;color:rgba(40,25,10,.68);max-width:500px;}
+.divl{width:50px;height:1px;background:linear-gradient(to right,#CC0000,transparent);margin:18px 0;}
+section{padding:90px 60px;}
+.bp{background:var(–dark);border:1px solid rgba(204,0,0,.12);}
+.bc{background:var(–coal);}
+.btn1{background:#CC0000;color:#FFFFFF;padding:15px 34px;font-size:.72rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;border:none;cursor:pointer;transition:background .3s,transform .3s;display:inline-block;text-decoration:none;}
+.btn1:hover{background:#FF2222;transform:translateY(-2px);}
+.btn2{background:transparent;color:var(–cream);padding:15px 34px;font-size:.72rem;font-weight:300;letter-spacing:.18em;text-transform:uppercase;border:1px solid rgba(249,244,237,.28);cursor:pointer;transition:border-color .3s,color .3s;display:inline-block;text-decoration:none;}
+.btn2:hover{border-color:var(–gold);color:var(–gold);}
+
+/* IMAGE BOXES */
+.ibox{overflow:hidden;position:relative;}
+.ibox img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s var(–ease);}
+.ibox:hover img{transform:scale(1.06);}
+
+/* HERO */
+.hero{height:100vh;position:relative;display:flex;align-items:center;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(135deg,#FBF7F2 0%,#F5EDE0 50%,#FBF7F2 100%);}
+.hero-img{position:absolute;right:0;top:0;width:55%;height:100%;object-fit:cover;opacity:.5;-webkit-mask-image:linear-gradient(to left,black 0%,rgba(0,0,0,.3) 55%,transparent 100%);mask-image:linear-gradient(to left,black 0%,rgba(0,0,0,.3) 55%,transparent 100%);display:block;}
+.hero-c{position:relative;z-index:2;padding:0 60px;max-width:680px;animation:fadeUp 1s ease both;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(36px);}to{opacity:1;transform:translateY(0);}}
+.htag{display:inline-flex;align-items:center;gap:12px;font-size:.68rem;letter-spacing:.32em;text-transform:uppercase;color:var(–gold);margin-bottom:22px;}
+.htag::before{content:’’;width:36px;height:1px;background:var(–gold);}
+.hero h1{font-family:‘Cormorant Garamond’,serif;font-size:clamp(3.2rem,6.5vw,5.8rem);font-weight:300;line-height:1.05;margin-bottom:22px;}
+.hero h1 em{font-style:italic;color:var(–gold-l);}
+.hero p{font-size:.97rem;font-weight:300;line-height:1.85;color:rgba(40,25,10,.72);max-width:460px;margin-bottom:38px;}
+.hbtns{display:flex;gap:14px;flex-wrap:wrap;}
+.hscroll{position:absolute;bottom:36px;left:60px;display:flex;align-items:center;gap:14px;font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(–muted);}
+.scl{width:56px;height:1px;background:linear-gradient(to right,#CC0000,transparent);animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:.3;}50%{opacity:1;}}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);background:var(–coal);border-top:1px solid rgba(204,0,0,.12);border-bottom:1px solid rgba(204,0,0,.12);}
+.stat{text-align:center;padding:32px 20px;border-right:1px solid rgba(204,0,0,.08);}
+.stat:last-child{border-right:none;}
+.sn{font-family:‘Cormorant Garamond’,serif;font-size:2.6rem;font-weight:300;color:#CC0000;display:block;}
+.sl{font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(–muted);}
+
+/* STRIP */
+.strip{display:grid;grid-template-columns:repeat(5,1fr);height:200px;gap:3px;overflow:hidden;}
+.strip .ibox{height:200px;}
+
+/* ABOUT */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;padding:100px 60px;background:var(–coal);}
+.aimg{position:relative;}
+.aimg .ibox{height:520px;}
+.aimg::after{content:’’;position:absolute;bottom:-18px;right:-18px;width:55%;height:55%;border:1px solid rgba(204,0,0,.35);z-index:-1;}
+.abadge{position:absolute;bottom:28px;left:-24px;background:#CC0000;color:#FFFFFF;padding:18px 22px;text-align:center;z-index:2;}
+.abadge strong{font-family:‘Cormorant Garamond’,serif;font-size:2.2rem;display:block;line-height:1;}
+.abadge span{font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;}
+.atxt p{font-size:.92rem;font-weight:300;line-height:1.9;color:rgba(40,25,10,.72);margin-bottom:18px;}
+.alist{list-style:none;margin:20px 0 30px;}
+.alist li{padding:9px 0;border-bottom:1px solid rgba(204,0,0,.1);font-size:.83rem;font-weight:300;display:flex;align-items:center;gap:10px;color:rgba(40,25,10,.82);}
+.alist li::before{content:‘◆’;font-size:.45rem;color:var(–gold);}
+
+/* SERVICES */
+.sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(204,0,0,.08);margin-top:54px;}
+.sc-card{background:var(–dark);padding:44px 34px;transition:background .4s;position:relative;overflow:hidden;cursor:pointer;}
+.sc-card::before{content:’’;position:absolute;bottom:0;left:0;width:100%;height:2px;background:linear-gradient(to right,#CC0000,transparent);transform:scaleX(0);transform-origin:left;transition:transform .5s;}
+.sc-card:hover{background:var(–coal);}
+.sc-card:hover::before{transform:scaleX(1);}
+.sc-ico{font-size:1.9rem;margin-bottom:18px;display:block;}
+.sc-card h3{font-family:‘Cormorant Garamond’,serif;font-size:1.45rem;font-weight:300;margin-bottom:10px;}
+.sc-card p{font-size:.83rem;font-weight:300;line-height:1.8;color:rgba(40,25,10,.58);}
+.sc-n{position:absolute;top:18px;right:22px;font-family:‘Cormorant Garamond’,serif;font-size:3.8rem;font-weight:300;color:rgba(204,0,0,.05);line-height:1;}
+
+/* GALLERY */
+.ggrid{display:grid;grid-template-columns:1.8fr 1fr 1fr;grid-template-rows:260px 260px;gap:6px;margin-top:50px;}
+.gi{overflow:hidden;position:relative;}
+.gi:first-child{grid-row:span 2;}
+.gi img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.82);transition:transform .6s,filter .4s;}
+.gi:hover img{transform:scale(1.07);filter:brightness(.65);}
+.go{position:absolute;inset:0;display:flex;align-items:flex-end;padding:18px;background:linear-gradient(to top,rgba(0,0,0,.55) 0%,transparent 55%);opacity:0;transition:opacity .4s;}
+.gi:hover .go{opacity:1;}
+.go span{font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(–gold);}
+
+/* BANNER */
+.banner{position:relative;height:480px;overflow:hidden;}
+.banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;}
+.banner-ov{position:absolute;inset:0;background:rgba(255,250,244,.75);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px;}
+.banner-ov h2{font-family:‘Cormorant Garamond’,serif;font-size:clamp(2.2rem,4.5vw,4rem);font-weight:300;line-height:1.1;max-width:680px;margin-bottom:16px;color:#1A0E05;}
+.banner-ov p{font-size:.95rem;font-weight:300;color:rgba(30,20,10,.72);max-width:480px;line-height:1.8;margin-bottom:28px;}
+
+/* PROCESS */
+.psteps{display:grid;grid-template-columns:repeat(4,1fr);margin-top:56px;position:relative;}
+.psteps::before{content:’’;position:absolute;top:26px;left:12%;right:12%;height:1px;background:linear-gradient(to right,var(–gold),rgba(204,0,0,.2),var(–gold));}
+.ps{text-align:center;padding:0 18px;}
+.psn{width:52px;height:52px;border:1px solid var(–gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:‘Cormorant Garamond’,serif;font-size:1.25rem;color:var(–gold);margin:0 auto 18px;background:var(–dark);position:relative;z-index:1;}
+.ps h4{font-size:.88rem;font-weight:400;margin-bottom:7px;}
+.ps p{font-size:.76rem;font-weight:300;color:var(–muted);line-height:1.6;}
+
+/* TESTIMONIALS */
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:56px;}
+.tc{padding:34px;border:1px solid rgba(204,0,0,.1);transition:border-color .3s;}
+.tc:hover{border-color:rgba(204,0,0,.4);}
+.qm{font-family:‘Cormorant Garamond’,serif;font-size:4.5rem;line-height:.8;color:rgba(204,0,0,.2);margin-bottom:14px;display:block;}
+.tc p{font-size:.88rem;font-weight:300;line-height:1.8;color:rgba(40,25,10,.75);font-style:italic;margin-bottom:22px;}
+.ta{display:flex;align-items:center;gap:13px;}
+.ta-img{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid rgba(204,0,0,.3);flex-shrink:0;display:block;}
+.ta-info strong{display:block;font-size:.83rem;font-weight:400;}
+.ta-info span{font-size:.68rem;color:var(–gold);letter-spacing:.08em;}
+.stars{color:var(–gold);font-size:.72rem;margin-bottom:12px;}
+
+/* CTA */
+.cta{padding:110px 60px;text-align:center;background:linear-gradient(135deg,#FBF7F2 0%,#F0E8DC 50%,#FBF7F2 100%);position:relative;overflow:hidden;}
+.cta::before{content:’’;position:absolute;inset:0;background:radial-gradient(ellipse 55% 55% at 50% 50%,rgba(204,0,0,.08) 0%,transparent 70%);}
+.cta h2{font-family:‘Cormorant Garamond’,serif;font-size:clamp(2.4rem,4.5vw,3.8rem);font-weight:300;margin-bottom:18px;position:relative;}
+.cta p{font-size:.97rem;font-weight:300;color:rgba(40,25,10,.65);margin-bottom:36px;position:relative;}
+
+/* FOOTER */
+footer{background:#EDE8E0;border-top:1px solid rgba(204,0,0,.12);padding:76px 60px 36px;}
+.fgrid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:56px;margin-bottom:56px;}
+.fb p{font-size:.83rem;font-weight:300;line-height:1.8;color:var(–muted);margin:14px 0 22px;}
+.soc{display:flex;gap:10px;}
+.sl-link{width:34px;height:34px;border:1px solid rgba(204,0,0,.2);display:flex;align-items:center;justify-content:center;font-size:.75rem;color:var(–muted);cursor:pointer;transition:border-color .3s,color .3s;}
+.sl-link:hover{border-color:var(–gold);color:var(–gold);}
+.fc h4{font-size:.67rem;letter-spacing:.2em;text-transform:uppercase;color:var(–gold);margin-bottom:18px;}
+.fc ul{list-style:none;}
+.fc li{margin-bottom:9px;}
+.fc a{font-size:.83rem;font-weight:300;color:var(–muted);text-decoration:none;cursor:pointer;transition:color .3s;}
+.fc a:hover{color:var(–cream);}
+.fbot{border-top:1px solid rgba(204,0,0,.07);padding-top:22px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;}
+.fbot p{font-size:.72rem;color:var(–muted);}
+.nl-form{display:flex;margin-top:14px;}
+.nl-form input{flex:1;background:rgba(255,255,255,.04);border:1px solid rgba(204,0,0,.18);border-right:none;padding:11px 14px;color:var(–cream);font-family:‘Jost’,sans-serif;font-size:.78rem;outline:none;}
+.nl-form input::placeholder{color:var(–muted);}
+.nl-form button{background:#CC0000;border:none;padding:11px 16px;color:#FFFFFF;font-size:.68rem;font-weight:500;letter-spacing:.1em;cursor:pointer;font-family:‘Jost’,sans-serif;}
+.nl-form button:hover{background:#FF2222;}
+
+/* PAGE HERO */
+.ph{height:42vh;min-height:320px;display:flex;align-items:flex-end;padding:54px 60px;position:relative;overflow:hidden;}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;}
+.ph-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(255,250,244,.92) 0%,rgba(255,250,244,.2) 100%);}
+.ph-c{position:relative;z-index:2;}
+.ph-c h1{font-family:‘Cormorant Garamond’,serif;font-size:clamp(2.6rem,4.8vw,4.3rem);font-weight:300;line-height:1.05;color:#1A0E05;}
+.ph-c h1 em{font-style:italic;color:var(–gold-l);}
+.bcnav{display:flex;align-items:center;gap:8px;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(–muted);margin-bottom:14px;}
+.bcnav span{color:var(–gold);cursor:pointer;}
+
+/* SERVICE DETAIL */
+.sdc{display:grid;grid-template-columns:1fr 1fr;margin-bottom:2px;}
+.sdc:nth-child(even){direction:rtl;}
+.sdc:nth-child(even)>*{direction:ltr;}
+.sdi{height:380px;overflow:hidden;}
+.sdi img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s;}
+.sdc:hover .sdi img{transform:scale(1.04);}
+.sdt{padding:52px 46px;display:flex;flex-direction:column;justify-content:center;border:1px solid rgba(204,0,0,.07);background:var(–dark);border:1px solid rgba(204,0,0,.12);}
+.sdt h2{font-family:‘Cormorant Garamond’,serif;font-size:1.9rem;font-weight:300;margin-bottom:14px;}
+.sdt p{font-size:.88rem;font-weight:300;line-height:1.8;color:rgba(40,25,10,.68);margin-bottom:14px;}
+.sf{list-style:none;}
+.sf li{font-size:.8rem;padding:7px 0;border-bottom:1px solid rgba(204,0,0,.07);color:rgba(40,25,10,.75);display:flex;gap:9px;}
+.sf li::before{content:‘→’;color:var(–gold);}
+
+/* MOSAIC */
+.mosaic{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;grid-template-rows:190px 190px;gap:3px;}
+.mosaic .ibox{height:100%;}
+.mosaic .ibox:first-child{grid-row:span 2;}
+.mosaic .ibox:last-child{grid-row:span 2;}
+.mosaic img{filter:brightness(.68);transition:filter .4s;}
+.mosaic .ibox:hover img{filter:brightness(.92);}
+
+/* PACKAGES */
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:56px;}
+.pc{border:1px solid rgba(204,0,0,.12);padding:38px 30px;position:relative;transition:border-color .3s,transform .3s;}
+.pc:hover{border-color:rgba(204,0,0,.45);transform:translateY(-4px);}
+.pc.feat{border-color:var(–gold);background:rgba(204,0,0,.03);}
+.pb{position:absolute;top:-1px;right:22px;background:#CC0000;color:#FFFFFF;font-size:.58rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;padding:5px 13px;}
+.pname{font-family:‘Cormorant Garamond’,serif;font-size:1.7rem;font-weight:300;margin-bottom:7px;}
+.pprice{font-size:.78rem;color:var(–muted);margin-bottom:22px;}
+.pprice strong{font-family:‘Cormorant Garamond’,serif;font-size:2.1rem;color:var(–gold-l);}
+.pfl{list-style:none;margin-bottom:30px;}
+.pfl li{font-size:.8rem;padding:7px 0;border-bottom:1px solid rgba(204,0,0,.07);color:rgba(40,25,10,.72);display:flex;gap:9px;}
+.pfl li::before{content:‘✓’;color:var(–gold);}
+
+/* TEAM */
+.tteam{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:48px;}
+.tm{text-align:center;}
+.tm-iw{overflow:hidden;position:relative;margin-bottom:14px;}
+.tm-iw img{width:100%;height:280px;object-fit:cover;display:block;filter:brightness(.82) saturate(.7);transition:filter .4s,transform .4s;}
+.tm:hover .tm-iw img{filter:brightness(.65) saturate(.5);transform:scale(1.04);}
+.tm-ov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;transition:background .4s;}
+.tm:hover .tm-ov{background:rgba(14,11,8,.45);}
+.tmsoc{opacity:0;transform:translateY(10px);transition:opacity .3s,transform .3s;}
+.tm:hover .tmsoc{opacity:1;transform:translateY(0);}
+.tmsoc a{display:inline-flex;width:32px;height:32px;border:1px solid var(–gold);margin:0 3px;align-items:center;justify-content:center;font-size:.75rem;color:var(–gold);text-decoration:none;}
+.tm h3{font-family:‘Cormorant Garamond’,serif;font-size:1.15rem;font-weight:400;}
+.tm span{font-size:.67rem;color:var(–gold);letter-spacing:.1em;text-transform:uppercase;}
+
+/* BLOG */
+.bgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;padding:76px 60px;}
+.bfeat{grid-column:span 3;display:grid;grid-template-columns:1.1fr 1fr;background:var(–coal);}
+.bfi{overflow:hidden;}
+.bfi img{width:100%;height:400px;object-fit:cover;display:block;transition:transform .6s;}
+.bfeat:hover .bfi img{transform:scale(1.04);}
+.bfb{padding:48px 38px;display:flex;flex-direction:column;justify-content:center;}
+.bfb h2{font-family:‘Cormorant Garamond’,serif;font-size:1.85rem;font-weight:300;line-height:1.25;margin-bottom:14px;}
+.bfb p{font-size:.88rem;font-weight:300;color:rgba(40,25,10,.65);line-height:1.8;margin-bottom:22px;}
+.bcard{background:var(–coal);overflow:hidden;cursor:pointer;transition:transform .4s;}
+.bcard:hover{transform:translateY(-6px);}
+.bci{height:228px;overflow:hidden;}
+.bci img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s;}
+.bcard:hover .bci img{transform:scale(1.06);}
+.bcb{padding:26px 22px;}
+.btag{font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(–gold);margin-bottom:8px;display:block;}
+.bcb h3{font-family:‘Cormorant Garamond’,serif;font-size:1.32rem;font-weight:300;line-height:1.3;margin-bottom:8px;}
+.bcb p{font-size:.8rem;font-weight:300;color:rgba(40,25,10,.58);line-height:1.7;margin-bottom:14px;}
+.bmeta{display:flex;align-items:center;gap:10px;font-size:.7rem;color:var(–muted);}
+.bmeta img{width:28px;height:28px;border-radius:50%;object-fit:cover;display:block;flex-shrink:0;}
+.bfilt{padding:36px 60px 0;display:flex;gap:10px;flex-wrap:wrap;}
+.bfb-btn{background:transparent;border:1px solid rgba(204,0,0,.2);color:var(–muted);padding:7px 18px;font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;cursor:pointer;transition:all .3s;font-family:‘Jost’,sans-serif;}
+.bfb-btn:hover,.bfb-btn.on{border-color:var(–gold);color:var(–gold);}
+
+/* CONTACT */
+.clayout{display:grid;grid-template-columns:1fr 1.35fr;min-height:80vh;}
+.cinfo{background:var(–coal);padding:76px 48px;}
+.cinfo h2{font-family:‘Cormorant Garamond’,serif;font-size:2.3rem;font-weight:300;margin-bottom:14px;}
+.cinfo>p{font-size:.88rem;font-weight:300;color:rgba(40,25,10,.68);line-height:1.8;margin-bottom:36px;}
+.citm{display:flex;gap:15px;margin-bottom:26px;align-items:flex-start;}
+.cion{width:38px;height:38px;border:1px solid rgba(204,0,0,.28);display:flex;align-items:center;justify-content:center;font-size:.95rem;color:var(–gold);flex-shrink:0;}
+.citm strong{display:block;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:3px;}
+.citm span{font-size:.83rem;font-weight:300;color:rgba(40,25,10,.68);}
+.cform{padding:76px 58px;background:var(–dark);border:1px solid rgba(204,0,0,.12);}
+.cform h2{font-family:‘Cormorant Garamond’,serif;font-size:1.95rem;font-weight:300;margin-bottom:7px;}
+.cform>p{font-size:.83rem;color:var(–muted);margin-bottom:32px;}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.fg{margin-bottom:18px;}
+.fg label{display:block;font-size:.63rem;letter-spacing:.2em;text-transform:uppercase;color:var(–muted);margin-bottom:7px;}
+.fg input,.fg select,.fg textarea{width:100%;background:rgba(255,255,255,.035);border:1px solid rgba(204,0,0,.14);padding:13px 15px;color:var(–cream);font-family:‘Jost’,sans-serif;font-size:.83rem;outline:none;transition:border-color .3s;appearance:none;}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(–gold);}
+.fg textarea{resize:vertical;min-height:112px;}
+.fg select option{background:var(–coal);}
+.fsuc{display:none;padding:28px;border:1px solid rgba(204,0,0,.35);text-align:center;margin-top:14px;}
+.fsuc.shs{display:block;}
+.mapsec{height:280px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;}
+.mapsec img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;}
+.mapsec-ov{position:absolute;inset:0;background:rgba(255,250,244,.75);display:flex;align-items:center;justify-content:center;}
+.mappin{text-align:center;}
+.mpdot{width:18px;height:18px;background:#CC0000;border-radius:50%;margin:0 auto 7px;animation:mpp 2s infinite;}
+@keyframes mpp{0%{box-shadow:0 0 0 0 rgba(204,0,0,.5);}70%{box-shadow:0 0 0 18px rgba(204,0,0,0);}100%{box-shadow:0 0 0 0 rgba(204,0,0,0);}}
+.mappin span{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(–gold);}
+.faq-g{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:46px;}
+.fi{padding:22px 26px;background:var(–dark);cursor:pointer;border-left:2px solid transparent;transition:border-color .3s,background .3s;}
+.fi.op{border-left-color:var(–gold);background:rgba(204,0,0,.025);}
+.fiq{display:flex;justify-content:space-between;align-items:center;font-size:.86rem;font-weight:400;}
+.fit{color:#CC0000;font-size:1.1rem;transition:transform .3s;}
+.fi.op .fit{transform:rotate(45deg);}
+.fia{font-size:.8rem;font-weight:300;color:rgba(40,25,10,.65);line-height:1.7;max-height:0;overflow:hidden;transition:max-height .4s,margin .3s;}
+.fi.op .fia{max-height:180px;margin-top:10px;}
+
+/* LOGIN */
+.login-wrap{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;}
+.login-left{position:relative;overflow:hidden;}
+.login-left img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;}
+.login-left-ov{position:absolute;inset:0;background:rgba(255,250,244,.72);display:flex;flex-direction:column;justify-content:center;padding:60px 50px;}
+.login-left-ov .logo{margin-bottom:28px;cursor:pointer;}
+.login-left-ov h2{font-family:‘Cormorant Garamond’,serif;font-size:2.4rem;font-weight:300;line-height:1.2;margin-bottom:14px;}
+.login-left-ov p{font-size:.9rem;font-weight:300;color:rgba(249,244,237,.65);line-height:1.8;max-width:360px;}
+.login-trust{display:flex;flex-direction:column;gap:12px;margin-top:16px;}
+.login-trust-item{display:flex;align-items:center;gap:10px;font-size:.78rem;color:rgba(40,25,10,.75);}
+.login-trust-item .ti{color:var(–gold);}
+.login-right{background:#FFFFFF;display:flex;align-items:center;justify-content:center;padding:60px 50px;}
+.login-box{width:100%;max-width:420px;}
+.login-box h3{font-family:‘Cormorant Garamond’,serif;font-size:2rem;font-weight:300;margin-bottom:6px;}
+.login-box .sub{font-size:.83rem;color:var(–muted);margin-bottom:28px;display:block;}
+.tabs{display:flex;margin-bottom:28px;border-bottom:1px solid rgba(204,0,0,.15);}
+.tab{padding:10px 24px;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;color:var(–muted);border:none;border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .3s,border-color .3s;background:none;font-family:‘Jost’,sans-serif;}
+.tab.on{color:#CC0000;border-bottom-color:#CC0000;}
+.tab-panel{display:none;}
+.tab-panel.on{display:block;}
+.or-div{display:flex;align-items:center;gap:12px;margin:22px 0;}
+.or-div::before,.or-div::after{content:’’;flex:1;height:1px;background:rgba(204,0,0,.12);}
+.or-div span{font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;color:var(–muted);}
+.slog{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.slog-btn{background:transparent;border:1px solid rgba(204,0,0,.18);padding:11px;color:var(–cream);font-size:.75rem;font-family:‘Jost’,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:border-color .3s;}
+.slog-btn:hover{border-color:var(–gold);}
+.chk{display:flex;align-items:flex-start;gap:9px;margin:14px 0;}
+.chk input{width:14px;height:14px;accent-color:var(–gold);margin-top:2px;flex-shrink:0;}
+.chk label{font-size:.76rem;color:var(–muted);line-height:1.5;}
+.chk a{color:var(–gold);cursor:pointer;}
+.forgot{display:block;text-align:right;font-size:.72rem;color:var(–gold);cursor:pointer;margin-top:-10px;margin-bottom:20px;}
+.login-footer{text-align:center;margin-top:24px;font-size:.75rem;color:var(–muted);}
+.login-footer a{color:var(–gold);cursor:pointer;}
+.pw-wrap{position:relative;}
+.pw-wrap input{padding-right:44px;}
+.pw-eye{position:absolute;right:14px;top:50%;transform:translateY(-50%);cursor:pointer;color:var(–muted);font-size:.88rem;user-select:none;}
+.str{height:3px;background:rgba(255,255,255,.06);margin-top:6px;border-radius:2px;overflow:hidden;}
+.str-bar{height:100%;width:0;transition:width .4s,background .4s;}
+.lerr{display:none;padding:10px 14px;border:1px solid rgba(204,0,0,.3);font-size:.78rem;color:var(–gold);margin-bottom:14px;text-align:center;background:rgba(204,0,0,.05);}
+.lsuc{display:none;text-align:center;padding:28px 0;}
+.lsuc h4{font-family:‘Cormorant Garamond’,serif;font-size:1.7rem;font-weight:300;color:var(–gold-l);margin:12px 0 8px;}
+.lsuc p{font-size:.83rem;color:var(–muted);margin-bottom:20px;}
+.prog-wrap{width:100%;height:2px;background:rgba(204,0,0,.1);border-radius:2px;overflow:hidden;}
+.prog-bar{height:100%;width:0;background:#CC0000;transition:width 2.5s linear;}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+nav{padding:0 28px;}
+.nl{display:none;}
+.hb{display:flex;}
+section,.about,.cinfo,.cform,.bfilt,.bgrid,.ph,footer{padding-left:28px;padding-right:28px;}
+.about{grid-template-columns:1fr;gap:36px;padding:60px 28px;}
+.stats{grid-template-columns:1fr 1fr;}
+.strip{grid-template-columns:repeat(3,1fr);}
+.strip .ibox:nth-child(n+4){display:none;}
+.sgrid{grid-template-columns:1fr 1fr;}
+.ggrid{grid-template-columns:1fr 1fr;grid-template-rows:auto;}
+.ggrid .gi:first-child{grid-row:span 1;}
+.gi{height:200px;}
+.tgrid{grid-template-columns:1fr;}
+.fgrid{grid-template-columns:1fr 1fr;gap:36px;}
+.sdc{grid-template-columns:1fr;}
+.sdc:nth-child(even){direction:ltr;}
+.pgrid{grid-template-columns:1fr;}
+.tteam{grid-template-columns:1fr 1fr;}
+.mosaic{grid-template-columns:1fr 1fr;grid-template-rows:160px 160px;}
+.mosaic .ibox:first-child,.mosaic .ibox:last-child{grid-row:span 1;}
+.bgrid{grid-template-columns:1fr;padding:50px 28px;}
+.bfeat{grid-column:span 1;grid-template-columns:1fr;}
+.bfi img{height:240px;}
+.clayout{grid-template-columns:1fr;}
+.psteps{grid-template-columns:1fr 1fr;gap:28px;}
+.psteps::before{display:none;}
+.faq-g{grid-template-columns:1fr;}
+.login-wrap{grid-template-columns:1fr;}
+.login-left{min-height:220px;}
+.login-right{padding:36px 28px;}
+.fgrid{padding:0;}
+}
+@media(max-width:600px){
+.sgrid{grid-template-columns:1fr;}
+.tteam{grid-template-columns:1fr;}
+.hero-c{padding:0 24px;}
+.frow{grid-template-columns:1fr;}
+.slog{grid-template-columns:1fr;}
+}
+</style>
+
+</head>
+<body>
+<div class="cur" id="cur"></div>
+<div class="cur-r" id="curR"></div>
+<div class="pt" id="pt"></div>
+
+<!-- NAV -->
+
+<nav id="nav">
+  <div class="logo" onclick="go('home')">Events Meets <em>World</em></div>
+  <ul class="nl">
+    <li><a onclick="go('home')" data-p="home">Home</a></li>
+    <li><a onclick="go('services')" data-p="services">Services</a></li>
+    <li><a onclick="go('blog')" data-p="blog">Blog</a></li>
+    <li><a onclick="go('contact')" data-p="contact">Contact</a></li>
+    <li><a onclick="go('login')" data-p="login">Login</a></li>
+    <li><a onclick="go('contact')" class="cta">Get a Quote</a></li>
+  </ul>
+  <button class="hb" id="hb" onclick="mobToggle()"><span></span><span></span><span></span></button>
+</nav>
+<div class="mob" id="mob">
+  <a onclick="go('home');mobToggle()">Home</a>
+  <a onclick="go('services');mobToggle()">Services</a>
+  <a onclick="go('blog');mobToggle()">Blog</a>
+  <a onclick="go('contact');mobToggle()">Contact</a>
+  <a onclick="go('login');mobToggle()">Login / Register</a>
+  <a onclick="go('contact');mobToggle()" style="color:var(--gold);">Get a Quote →</a>
+</div>
+
+<!-- ============================== HOME ============================== -->
+
+<div class="pg act" id="pg-home">
+  <div class="hero">
+    <div class="hero-bg"></div>
+    <img class="hero-img" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNDAwIiBoZWlnaHQ9IjkwMCIgdmlld0JveD0iMCAwIDE0MDAgOTAwIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiMxYTAwMDA7c3RvcC1vcGFjaXR5OjEiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSI1MCUiIHN0eWxlPSJzdG9wLWNvbG9yOiMyZDAwMDA7c3RvcC1vcGFjaXR5OjEiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMWEwMDAwO3N0b3Atb3BhY2l0eToxIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGZpbHRlciBpZD0ibiI+PGZlVHVyYnVsZW5jZSB0eXBlPSJmcmFjdGFsTm9pc2UiIGJhc2VGcmVxdWVuY3k9IjAuOSIgbnVtT2N0YXZlcz0iNCIgcmVzdWx0PSJub2lzZSIvPjxmZUNvbG9yTWF0cml4IHR5cGU9InNhdHVyYXRlIiB2YWx1ZXM9IjAiIGluPSJub2lzZSIgcmVzdWx0PSJncmV5Ii8+PGZlQ29tcG9zaXRlIG9wZXJhdG9yPSJpbiIgaW4yPSJTb3VyY2VHcmFwaGljIiByZXN1bHQ9ImNvbXAiLz48ZmVCbGVuZCBpbj0iU291cmNlR3JhcGhpYyIgaW4yPSJjb21wIiBtb2RlPSJtdWx0aXBseSIvPjwvZmlsdGVyPgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iMTQwMCIgaGVpZ2h0PSI5MDAiIGZpbGw9InVybCgjZykiLz4KICA8cmVjdCB3aWR0aD0iMTQwMCIgaGVpZ2h0PSI5MDAiIGZpbGw9InJnYmEoMCwwLDAsMC4xNSkiIGZpbHRlcj0idXJsKCNuKSIvPgogIDx0ZXh0IHg9IjUwJSIgeT0iNDclIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSIxNTAiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC4xOCkiIGZvbnQtc3R5bGU9Iml0YWxpYyI+8J+SjTwvdGV4dD4KICA8dGV4dCB4PSI1MCUiIHk9IjYyJSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iNjQiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC41NSkiIGxldHRlci1zcGFjaW5nPSIzIj5XRURESU5HIEdBTEE8L3RleHQ+Cjwvc3ZnPg==" alt="Elegant wedding hall">
+    <div class="hero-c">
+      <div class="htag">Premier Event Management · Canterbury, UK</div>
+      <h1>We Craft <em>Moments</em><br>Into Memories</h1>
+      <p>From intimate gatherings to grand galas, Events Meets World transforms your vision into breathtaking reality. Every detail, perfectly orchestrated.</p>
+      <div class="hbtns">
+        <button class="btn1" onclick="go('services')">Explore Services</button>
+        <button class="btn2" onclick="go('contact')">Plan Your Event</button>
+      </div>
+    </div>
+    <div class="hscroll"><div class="scl"></div>Scroll to discover</div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><span class="sn">850+</span><span class="sl">Events Delivered</span></div>
+    <div class="stat"><span class="sn">14</span><span class="sl">Years of Excellence</span></div>
+    <div class="stat"><span class="sn">98%</span><span class="sl">Client Satisfaction</span></div>
+    <div class="stat"><span class="sn">42</span><span class="sl">Expert Creatives</span></div>
+  </div>
+
+  <div class="strip">
+    <div class="ibox"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgNjAwIDMwMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMWEwMDAwO3N0b3Atb3BhY2l0eToxIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iNTAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMmQwMDAwO3N0b3Atb3BhY2l0eToxIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3R5bGU9InN0b3AtY29sb3I6IzNkMDAwMDtzdG9wLW9wYWNpdHk6MSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxmaWx0ZXIgaWQ9Im4iPjxmZVR1cmJ1bGVuY2UgdHlwZT0iZnJhY3RhbE5vaXNlIiBiYXNlRnJlcXVlbmN5PSIwLjkiIG51bU9jdGF2ZXM9IjQiIHJlc3VsdD0ibm9pc2UiLz48ZmVDb2xvck1hdHJpeCB0eXBlPSJzYXR1cmF0ZSIgdmFsdWVzPSIwIiBpbj0ibm9pc2UiIHJlc3VsdD0iZ3JleSIvPjxmZUNvbXBvc2l0ZSBvcGVyYXRvcj0iaW4iIGluMj0iU291cmNlR3JhcGhpYyIgcmVzdWx0PSJjb21wIi8+PGZlQmxlbmQgaW49IlNvdXJjZUdyYXBoaWMiIGluMj0iY29tcCIgbW9kZT0ibXVsdGlwbHkiLz48L2ZpbHRlcj4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjYwMCIgaGVpZ2h0PSIzMDAiIGZpbGw9InVybCgjZykiLz4KICA8cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjMwMCIgZmlsbD0icmdiYSgwLDAsMCwwLjE1KSIgZmlsdGVyPSJ1cmwoI24pIi8+CiAgPHRleHQgeD0iNTAlIiB5PSI0NyUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjUwIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMTgpIiBmb250LXN0eWxlPSJpdGFsaWMiPvCfla88L3RleHQ+CiAgPHRleHQgeD0iNTAlIiB5PSI2MiUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjIxIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuNTUpIiBsZXR0ZXItc3BhY2luZz0iMyI+QkFOUVVFVCBIQUxMPC90ZXh0Pgo8L3N2Zz4=" alt="Banquet hall"></div>
+    <div class="ibox"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgNjAwIDMwMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMmQwMDAwO3N0b3Atb3BhY2l0eToxIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iNTAlIiBzdHlsZT0ic3RvcC1jb2xvcjojM2QwMDAwO3N0b3Atb3BhY2l0eToxIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3R5bGU9InN0b3AtY29sb3I6IzJkMDAwMDtzdG9wLW9wYWNpdHk6MSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxmaWx0ZXIgaWQ9Im4iPjxmZVR1cmJ1bGVuY2UgdHlwZT0iZnJhY3RhbE5vaXNlIiBiYXNlRnJlcXVlbmN5PSIwLjkiIG51bU9jdGF2ZXM9IjQiIHJlc3VsdD0ibm9pc2UiLz48ZmVDb2xvck1hdHJpeCB0eXBlPSJzYXR1cmF0ZSIgdmFsdWVzPSIwIiBpbj0ibm9pc2UiIHJlc3VsdD0iZ3JleSIvPjxmZUNvbXBvc2l0ZSBvcGVyYXRvcj0iaW4iIGluMj0iU291cmNlR3JhcGhpYyIgcmVzdWx0PSJjb21wIi8+PGZlQmxlbmQgaW49IlNvdXJjZUdyYXBoaWMiIGluMj0iY29tcCIgbW9kZT0ibXVsdGlwbHkiLz48L2ZpbHRlcj4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjYwMCIgaGVpZ2h0PSIzMDAiIGZpbGw9InVybCgjZykiLz4KICA8cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjMwMCIgZmlsbD0icmdiYSgwLDAsMCwwLjE1KSIgZmlsdGVyPSJ1cmwoI24pIi8+CiAgPHRleHQgeD0iNTAlIiB5PSI0NyUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjUwIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMTgpIiBmb250LXN0eWxlPSJpdGFsaWMiPvCfjLg8L3RleHQ+CiAgPHRleHQgeD0iNTAlIiB5PSI2MiUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjIxIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuNTUpIiBsZXR0ZXItc3BhY2luZz0iMyI+RkxPUkFMIERFU0lHTjwvdGV4dD4KPC9zdmc+" alt="Floral design"></div>
+    <div class="ibox"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgNjAwIDMwMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMDgwNTEwO3N0b3Atb3BhY2l0eToxIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iNTAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMTIwYTFlO3N0b3Atb3BhY2l0eToxIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3R5bGU9InN0b3AtY29sb3I6IzFhMGYyODtzdG9wLW9wYWNpdHk6MSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxmaWx0ZXIgaWQ9Im4iPjxmZVR1cmJ1bGVuY2UgdHlwZT0iZnJhY3RhbE5vaXNlIiBiYXNlRnJlcXVlbmN5PSIwLjkiIG51bU9jdGF2ZXM9IjQiIHJlc3VsdD0ibm9pc2UiLz48ZmVDb2xvck1hdHJpeCB0eXBlPSJzYXR1cmF0ZSIgdmFsdWVzPSIwIiBpbj0ibm9pc2UiIHJlc3VsdD0iZ3JleSIvPjxmZUNvbXBvc2l0ZSBvcGVyYXRvcj0iaW4iIGluMj0iU291cmNlR3JhcGhpYyIgcmVzdWx0PSJjb21wIi8+PGZlQmxlbmQgaW49IlNvdXJjZUdyYXBoaWMiIGluMj0iY29tcCIgbW9kZT0ibXVsdGlwbHkiLz48L2ZpbHRlcj4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjYwMCIgaGVpZ2h0PSIzMDAiIGZpbGw9InVybCgjZykiLz4KICA8cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjMwMCIgZmlsbD0icmdiYSgwLDAsMCwwLjE1KSIgZmlsdGVyPSJ1cmwoI24pIi8+CiAgPHRleHQgeD0iNTAlIiB5PSI0NyUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjUwIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMTgpIiBmb250LXN0eWxlPSJpdGFsaWMiPuKcqDwvdGV4dD4KICA8dGV4dCB4PSI1MCUiIHk9IjYyJSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iMjEiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC41NSkiIGxldHRlci1zcGFjaW5nPSIzIj5DRUxFQlJBVElPTjwvdGV4dD4KPC9zdmc+" alt="Party lights"></div>
+    <div class="ibox"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgNjAwIDMwMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMDUwODEwO3N0b3Atb3BhY2l0eToxIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iNTAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMGExMDIwO3N0b3Atb3BhY2l0eToxIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3R5bGU9InN0b3AtY29sb3I6IzA4MGQxODtzdG9wLW9wYWNpdHk6MSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxmaWx0ZXIgaWQ9Im4iPjxmZVR1cmJ1bGVuY2UgdHlwZT0iZnJhY3RhbE5vaXNlIiBiYXNlRnJlcXVlbmN5PSIwLjkiIG51bU9jdGF2ZXM9IjQiIHJlc3VsdD0ibm9pc2UiLz48ZmVDb2xvck1hdHJpeCB0eXBlPSJzYXR1cmF0ZSIgdmFsdWVzPSIwIiBpbj0ibm9pc2UiIHJlc3VsdD0iZ3JleSIvPjxmZUNvbXBvc2l0ZSBvcGVyYXRvcj0iaW4iIGluMj0iU291cmNlR3JhcGhpYyIgcmVzdWx0PSJjb21wIi8+PGZlQmxlbmQgaW49IlNvdXJjZUdyYXBoaWMiIGluMj0iY29tcCIgbW9kZT0ibXVsdGlwbHkiLz48L2ZpbHRlcj4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjYwMCIgaGVpZ2h0PSIzMDAiIGZpbGw9InVybCgjZykiLz4KICA8cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjMwMCIgZmlsbD0icmdiYSgwLDAsMCwwLjE1KSIgZmlsdGVyPSJ1cmwoI24pIi8+CiAgPHRleHQgeD0iNTAlIiB5PSI0NyUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjUwIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMTgpIiBmb250LXN0eWxlPSJpdGFsaWMiPvCfjq08L3RleHQ+CiAgPHRleHQgeD0iNTAlIiB5PSI2MiUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjIxIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuNTUpIiBsZXR0ZXItc3BhY2luZz0iMyI+R1JBTkQgRVZFTlQ8L3RleHQ+Cjwvc3ZnPg==" alt="Grand event"></div>
+    <div class="ibox"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgNjAwIDMwMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMDgwOTBhO3N0b3Atb3BhY2l0eToxIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iNTAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMTQxNjBmO3N0b3Atb3BhY2l0eToxIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3R5bGU9InN0b3AtY29sb3I6IzFhMWMxMjtzdG9wLW9wYWNpdHk6MSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxmaWx0ZXIgaWQ9Im4iPjxmZVR1cmJ1bGVuY2UgdHlwZT0iZnJhY3RhbE5vaXNlIiBiYXNlRnJlcXVlbmN5PSIwLjkiIG51bU9jdGF2ZXM9IjQiIHJlc3VsdD0ibm9pc2UiLz48ZmVDb2xvck1hdHJpeCB0eXBlPSJzYXR1cmF0ZSIgdmFsdWVzPSIwIiBpbj0ibm9pc2UiIHJlc3VsdD0iZ3JleSIvPjxmZUNvbXBvc2l0ZSBvcGVyYXRvcj0iaW4iIGluMj0iU291cmNlR3JhcGhpYyIgcmVzdWx0PSJjb21wIi8+PGZlQmxlbmQgaW49IlNvdXJjZUdyYXBoaWMiIGluMj0iY29tcCIgbW9kZT0ibXVsdGlwbHkiLz48L2ZpbHRlcj4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjYwMCIgaGVpZ2h0PSIzMDAiIGZpbGw9InVybCgjZykiLz4KICA8cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjMwMCIgZmlsbD0icmdiYSgwLDAsMCwwLjE1KSIgZmlsdGVyPSJ1cmwoI24pIi8+CiAgPHRleHQgeD0iNTAlIiB5PSI0NyUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjUwIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMTgpIiBmb250LXN0eWxlPSJpdGFsaWMiPvCfjb08L3RleHQ+CiAgPHRleHQgeD0iNTAlIiB5PSI2MiUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjIxIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuNTUpIiBsZXR0ZXItc3BhY2luZz0iMyI+TFVYVVJZIERJTklORzwvdGV4dD4KPC9zdmc+" alt="Table setting"></div>
+  </div>
+
+  <div class="about">
+    <div class="aimg">
+      <div class="ibox"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5MDAiIGhlaWdodD0iNzAwIiB2aWV3Qm94PSIwIDAgOTAwIDcwMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMGQxMjA1O3N0b3Atb3BhY2l0eToxIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iNTAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMTYxZTA4O3N0b3Atb3BhY2l0eToxIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3R5bGU9InN0b3AtY29sb3I6IzBkMTIwNTtzdG9wLW9wYWNpdHk6MSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxmaWx0ZXIgaWQ9Im4iPjxmZVR1cmJ1bGVuY2UgdHlwZT0iZnJhY3RhbE5vaXNlIiBiYXNlRnJlcXVlbmN5PSIwLjkiIG51bU9jdGF2ZXM9IjQiIHJlc3VsdD0ibm9pc2UiLz48ZmVDb2xvck1hdHJpeCB0eXBlPSJzYXR1cmF0ZSIgdmFsdWVzPSIwIiBpbj0ibm9pc2UiIHJlc3VsdD0iZ3JleSIvPjxmZUNvbXBvc2l0ZSBvcGVyYXRvcj0iaW4iIGluMj0iU291cmNlR3JhcGhpYyIgcmVzdWx0PSJjb21wIi8+PGZlQmxlbmQgaW49IlNvdXJjZUdyYXBoaWMiIGluMj0iY29tcCIgbW9kZT0ibXVsdGlwbHkiLz48L2ZpbHRlcj4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjkwMCIgaGVpZ2h0PSI3MDAiIGZpbGw9InVybCgjZykiLz4KICA8cmVjdCB3aWR0aD0iOTAwIiBoZWlnaHQ9IjcwMCIgZmlsbD0icmdiYSgwLDAsMCwwLjE1KSIgZmlsdGVyPSJ1cmwoI24pIi8+CiAgPHRleHQgeD0iNTAlIiB5PSI0NyUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjExNiIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwwLjE4KSIgZm9udC1zdHlsZT0iaXRhbGljIj7il4Y8L3RleHQ+CiAgPHRleHQgeD0iNTAlIiB5PSI2MiUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjUwIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuNTUpIiBsZXR0ZXItc3BhY2luZz0iMyI+RVNULiAyMDEwPC90ZXh0Pgo8L3N2Zz4=" alt="Our story"></div>
+      <div class="abadge"><strong>14</strong><span>Years of Mastery</span></div>
+    </div>
+    <div class="atxt">
+      <div class="stag">Our Story</div>
+      <h2 class="sh">Born From a Passion for <em>Perfection</em></h2>
+      <div class="divl"></div>
+      <p>Events Meets World was founded in 2010 with one unwavering belief: every event deserves to be extraordinary. Based in the heart of Canterbury, UK, we are architects of atmosphere, curators of experience, and storytellers of life's most important moments.</p>
+      <p>We have orchestrated celebrations across 28 countries, working with discerning clients who demand nothing short of perfection. Our award-winning team brings together decades of expertise in design, logistics, culinary arts, and entertainment.</p>
+      <ul class="alist">
+        <li>Award-winning design team with global reach</li>
+        <li>Full-service planning from concept to execution</li>
+        <li>Exclusive vendor partnerships across the UK &amp; Europe</li>
+        <li>24/7 dedicated event support</li>
+      </ul>
+      <button class="btn2" onclick="go('services')">Discover Our Services →</button>
+    </div>
+  </div>
+
+  <section class="bp">
+    <div style="max-width:580px;">
+      <div class="stag">What We Do</div>
+      <h2 class="sh">Curated <em>Experiences</em><br>Across Every Occasion</h2>
+      <p class="sp">From corporate summits to fairy-tale weddings, we specialise in crafting events that leave lasting impressions across Canterbury, London, and beyond.</p>
+    </div>
+    <div class="sgrid">
+      <div class="sc-card"><span class="sc-n">01</span><span class="sc-ico">💍</span><h3>Weddings &amp; Ceremonies</h3><p>Your love story deserves the perfect backdrop — from intimate elopements to grand ballroom affairs across the UK and Europe.</p></div>
+      <div class="sc-card"><span class="sc-n">02</span><span class="sc-ico">🏢</span><h3>Corporate Events</h3><p>Elevate your brand with meticulously planned conferences, product launches, and galas that leave lasting impressions.</p></div>
+      <div class="sc-card"><span class="sc-n">03</span><span class="sc-ico">🎉</span><h3>Social Celebrations</h3><p>Birthdays, anniversaries, retirements — we transform every milestone into a story worth telling forever.</p></div>
+      <div class="sc-card"><span class="sc-n">04</span><span class="sc-ico">🎭</span><h3>Gala &amp; Charity Events</h3><p>Stunning galas and fundraisers that inspire generosity and maximise your cause's impact with elegance.</p></div>
+      <div class="sc-card"><span class="sc-n">05</span><span class="sc-ico">🌿</span><h3>Destination Events</h3><p>The world is your venue. We manage every logistical detail so you simply arrive and enjoy the experience.</p></div>
+      <div class="sc-card"><span class="sc-n">06</span><span class="sc-ico">🎨</span><h3>Design &amp; Styling</h3><p>Bespoke florals, lighting, tableware, and spatial design that transform venues into extraordinary worlds.</p></div>
+    </div>
+  </section>
+
+  <section class="bc">
+    <div class="stag">Our Portfolio</div>
+    <h2 class="sh">A Glimpse Into Our <em>World</em></h2>
+    <div class="ggrid">
+      <div class="gi"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5MDAiIGhlaWdodD0iNzAwIiB2aWV3Qm94PSIwIDAgOTAwIDcwMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMWEwMDAwO3N0b3Atb3BhY2l0eToxIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iNTAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMmQwMDAwO3N0b3Atb3BhY2l0eToxIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3R5bGU9InN0b3AtY29sb3I6IzFhMDAwMDtzdG9wLW9wYWNpdHk6MSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxmaWx0ZXIgaWQ9Im4iPjxmZVR1cmJ1bGVuY2UgdHlwZT0iZnJhY3RhbE5vaXNlIiBiYXNlRnJlcXVlbmN5PSIwLjkiIG51bU9jdGF2ZXM9IjQiIHJlc3VsdD0ibm9pc2UiLz48ZmVDb2xvck1hdHJpeCB0eXBlPSJzYXR1cmF0ZSIgdmFsdWVzPSIwIiBpbj0ibm9pc2UiIHJlc3VsdD0iZ3JleSIvPjxmZUNvbXBvc2l0ZSBvcGVyYXRvcj0iaW4iIGluMj0iU291cmNlR3JhcGhpYyIgcmVzdWx0PSJjb21wIi8+PGZlQmxlbmQgaW49IlNvdXJjZUdyYXBoaWMiIGluMj0iY29tcCIgbW9kZT0ibXVsdGlwbHkiLz48L2ZpbHRlcj4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjkwMCIgaGVpZ2h0PSI3MDAiIGZpbGw9InVybCgjZykiLz4KICA8cmVjdCB3aWR0aD0iOTAwIiBoZWlnaHQ9IjcwMCIgZmlsbD0icmdiYSgwLDAsMCwwLjE1KSIgZmlsdGVyPSJ1cmwoI24pIi8+CiAgPHRleHQgeD0iNTAlIiB5PSI0NyUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjExNiIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwwLjE4KSIgZm9udC1zdHlsZT0iaXRhbGljIj7wn5KNPC90ZXh0PgogIDx0ZXh0IHg9IjUwJSIgeT0iNjIlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSI1MCIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwwLjU1KSIgbGV0dGVyLXNwYWNpbmc9IjMiPldFRERJTkcgR0FMQTwvdGV4dD4KPC9zdmc+" alt="Wedding"><div class="go"><span>Wedding Gala · Canterbury</span></div></div>
+      <div class="gi"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iMzUwIiB2aWV3Qm94PSIwIDAgNjAwIDM1MCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMDgwZDE0O3N0b3Atb3BhY2l0eToxIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iNTAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMGYxNTIwO3N0b3Atb3BhY2l0eToxIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3R5bGU9InN0b3AtY29sb3I6IzA4MGQxNDtzdG9wLW9wYWNpdHk6MSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxmaWx0ZXIgaWQ9Im4iPjxmZVR1cmJ1bGVuY2UgdHlwZT0iZnJhY3RhbE5vaXNlIiBiYXNlRnJlcXVlbmN5PSIwLjkiIG51bU9jdGF2ZXM9IjQiIHJlc3VsdD0ibm9pc2UiLz48ZmVDb2xvck1hdHJpeCB0eXBlPSJzYXR1cmF0ZSIgdmFsdWVzPSIwIiBpbj0ibm9pc2UiIHJlc3VsdD0iZ3JleSIvPjxmZUNvbXBvc2l0ZSBvcGVyYXRvcj0iaW4iIGluMj0iU291cmNlR3JhcGhpYyIgcmVzdWx0PSJjb21wIi8+PGZlQmxlbmQgaW49IlNvdXJjZUdyYXBoaWMiIGluMj0iY29tcCIgbW9kZT0ibXVsdGlwbHkiLz48L2ZpbHRlcj4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjYwMCIgaGVpZ2h0PSIzNTAiIGZpbGw9InVybCgjZykiLz4KICA8cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjM1MCIgZmlsbD0icmdiYSgwLDAsMCwwLjE1KSIgZmlsdGVyPSJ1cmwoI24pIi8+CiAgPHRleHQgeD0iNTAlIiB5PSI0NyUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjU4IiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMTgpIiBmb250LXN0eWxlPSJpdGFsaWMiPvCfj6I8L3RleHQ+CiAgPHRleHQgeD0iNTAlIiB5PSI2MiUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjI1IiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuNTUpIiBsZXR0ZXItc3BhY2luZz0iMyI+Q09ORkVSRU5DRTwvdGV4dD4KPC9zdmc+" alt="Conference"><div class="go"><span>Corporate Summit</span></div></div>
+      <div class="gi"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iMzUwIiB2aWV3Qm94PSIwIDAgNjAwIDM1MCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMmQwMDAwO3N0b3Atb3BhY2l0eToxIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iNTAlIiBzdHlsZT0ic3RvcC1jb2xvcjojM2QwMDAwO3N0b3Atb3BhY2l0eToxIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3R5bGU9InN0b3AtY29sb3I6IzJkMDAwMDtzdG9wLW9wYWNpdHk6MSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxmaWx0ZXIgaWQ9Im4iPjxmZVR1cmJ1bGVuY2UgdHlwZT0iZnJhY3RhbE5vaXNlIiBiYXNlRnJlcXVlbmN5PSIwLjkiIG51bU9jdGF2ZXM9IjQiIHJlc3VsdD0ibm9pc2UiLz48ZmVDb2xvck1hdHJpeCB0eXBlPSJzYXR1cmF0ZSIgdmFsdWVzPSIwIiBpbj0ibm9pc2UiIHJlc3VsdD0iZ3JleSIvPjxmZUNvbXBvc2l0ZSBvcGVyYXRvcj0iaW4iIGluMj0iU291cmNlR3JhcGhpYyIgcmVzdWx0PSJjb21wIi8+PGZlQmxlbmQgaW49IlNvdXJjZUdyYXBoaWMiIGluMj0iY29tcCIgbW9kZT0ibXVsdGlwbHkiLz48L2ZpbHRlcj4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjYwMCIgaGVpZ2h0PSIzNTAiIGZpbGw9InVybCgjZykiLz4KICA8cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjM1MCIgZmlsbD0icmdiYSgwLDAsMCwwLjE1KSIgZmlsdGVyPSJ1cmwoI24pIi8+CiAgPHRleHQgeD0iNTAlIiB5PSI0NyUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjU4IiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMTgpIiBmb250LXN0eWxlPSJpdGFsaWMiPvCfjLg8L3RleHQ+CiAgPHRleHQgeD0iNTAlIiB5PSI2MiUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjI1IiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuNTUpIiBsZXR0ZXItc3BhY2luZz0iMyI+RkxPUkFMIERFU0lHTjwvdGV4dD4KPC9zdmc+" alt="Flowers"><div class="go"><span>Floral Design</span></div></div>
+      <div class="gi"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iMzUwIiB2aWV3Qm94PSIwIDAgNjAwIDM1MCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMDgwNTEwO3N0b3Atb3BhY2l0eToxIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iNTAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMTIwYTFlO3N0b3Atb3BhY2l0eToxIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3R5bGU9InN0b3AtY29sb3I6IzA4MDUxMDtzdG9wLW9wYWNpdHk6MSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxmaWx0ZXIgaWQ9Im4iPjxmZVR1cmJ1bGVuY2UgdHlwZT0iZnJhY3RhbE5vaXNlIiBiYXNlRnJlcXVlbmN5PSIwLjkiIG51bU9jdGF2ZXM9IjQiIHJlc3VsdD0ibm9pc2UiLz48ZmVDb2xvck1hdHJpeCB0eXBlPSJzYXR1cmF0ZSIgdmFsdWVzPSIwIiBpbj0ibm9pc2UiIHJlc3VsdD0iZ3JleSIvPjxmZUNvbXBvc2l0ZSBvcGVyYXRvcj0iaW4iIGluMj0iU291cmNlR3JhcGhpYyIgcmVzdWx0PSJjb21wIi8+PGZlQmxlbmQgaW49IlNvdXJjZUdyYXBoaWMiIGluMj0iY29tcCIgbW9kZT0ibXVsdGlwbHkiLz48L2ZpbHRlcj4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjYwMCIgaGVpZ2h0PSIzNTAiIGZpbGw9InVybCgjZykiLz4KICA8cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjM1MCIgZmlsbD0icmdiYSgwLDAsMCwwLjE1KSIgZmlsdGVyPSJ1cmwoI24pIi8+CiAgPHRleHQgeD0iNTAlIiB5PSI0NyUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjU4IiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMTgpIiBmb250LXN0eWxlPSJpdGFsaWMiPuKcqDwvdGV4dD4KICA8dGV4dCB4PSI1MCUiIHk9IjYyJSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iMjUiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC41NSkiIGxldHRlci1zcGFjaW5nPSIzIj5HQUxBIEVWRU5JTkc8L3RleHQ+Cjwvc3ZnPg==" alt="Party"><div class="go"><span>Gala Evening</span></div></div>
+      <div class="gi"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iMzUwIiB2aWV3Qm94PSIwIDAgNjAwIDM1MCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMDgwOTBhO3N0b3Atb3BhY2l0eToxIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iNTAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMTQxNjBmO3N0b3Atb3BhY2l0eToxIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3R5bGU9InN0b3AtY29sb3I6IzA4MDkwYTtzdG9wLW9wYWNpdHk6MSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxmaWx0ZXIgaWQ9Im4iPjxmZVR1cmJ1bGVuY2UgdHlwZT0iZnJhY3RhbE5vaXNlIiBiYXNlRnJlcXVlbmN5PSIwLjkiIG51bU9jdGF2ZXM9IjQiIHJlc3VsdD0ibm9pc2UiLz48ZmVDb2xvck1hdHJpeCB0eXBlPSJzYXR1cmF0ZSIgdmFsdWVzPSIwIiBpbj0ibm9pc2UiIHJlc3VsdD0iZ3JleSIvPjxmZUNvbXBvc2l0ZSBvcGVyYXRvcj0iaW4iIGluMj0iU291cmNlR3JhcGhpYyIgcmVzdWx0PSJjb21wIi8+PGZlQmxlbmQgaW49IlNvdXJjZUdyYXBoaWMiIGluMj0iY29tcCIgbW9kZT0ibXVsdGlwbHkiLz48L2ZpbHRlcj4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjYwMCIgaGVpZ2h0PSIzNTAiIGZpbGw9InVybCgjZykiLz4KICA8cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjM1MCIgZmlsbD0icmdiYSgwLDAsMCwwLjE1KSIgZmlsdGVyPSJ1cmwoI24pIi8+CiAgPHRleHQgeD0iNTAlIiB5PSI0NyUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjU4IiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMTgpIiBmb250LXN0eWxlPSJpdGFsaWMiPvCfjb08L3RleHQ+CiAgPHRleHQgeD0iNTAlIiB5PSI2MiUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjI1IiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuNTUpIiBsZXR0ZXItc3BhY2luZz0iMyI+TFVYVVJZIERJTklORzwvdGV4dD4KPC9zdmc+" alt="Table"><div class="go"><span>Luxury Dining</span></div></div>
+    </div>
+  </section>
+
+  <div class="banner">
+    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAwIiBoZWlnaHQ9IjYwMCIgdmlld0JveD0iMCAwIDE2MDAgNjAwIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiMxYTAwMDA7c3RvcC1vcGFjaXR5OjEiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSI1MCUiIHN0eWxlPSJzdG9wLWNvbG9yOiMyZDAwMDA7c3RvcC1vcGFjaXR5OjEiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMmQwMDAwO3N0b3Atb3BhY2l0eToxIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGZpbHRlciBpZD0ibiI+PGZlVHVyYnVsZW5jZSB0eXBlPSJmcmFjdGFsTm9pc2UiIGJhc2VGcmVxdWVuY3k9IjAuOSIgbnVtT2N0YXZlcz0iNCIgcmVzdWx0PSJub2lzZSIvPjxmZUNvbG9yTWF0cml4IHR5cGU9InNhdHVyYXRlIiB2YWx1ZXM9IjAiIGluPSJub2lzZSIgcmVzdWx0PSJncmV5Ii8+PGZlQ29tcG9zaXRlIG9wZXJhdG9yPSJpbiIgaW4yPSJTb3VyY2VHcmFwaGljIiByZXN1bHQ9ImNvbXAiLz48ZmVCbGVuZCBpbj0iU291cmNlR3JhcGhpYyIgaW4yPSJjb21wIiBtb2RlPSJtdWx0aXBseSIvPjwvZmlsdGVyPgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iMTYwMCIgaGVpZ2h0PSI2MDAiIGZpbGw9InVybCgjZykiLz4KICA8cmVjdCB3aWR0aD0iMTYwMCIgaGVpZ2h0PSI2MDAiIGZpbGw9InJnYmEoMCwwLDAsMC4xNSkiIGZpbHRlcj0idXJsKCNuKSIvPgogIDx0ZXh0IHg9IjUwJSIgeT0iNDclIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSIxMDAiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC4xOCkiIGZvbnQtc3R5bGU9Iml0YWxpYyI+4peGPC90ZXh0PgogIDx0ZXh0IHg9IjUwJSIgeT0iNjIlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSI0MiIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwwLjU1KSIgbGV0dGVyLXNwYWNpbmc9IjMiPldFIENSRUFURSBXT1JMRFM8L3RleHQ+Cjwvc3ZnPg==" alt="Grand event">
+    <div class="banner-ov">
+      <div class="stag" style="justify-content:center;">Every Detail, Perfected</div>
+      <h2>We Don't Just Plan Events —<br><em style="font-style:italic;color:var(--gold-l);">We Create Worlds</em></h2>
+      <div style="width:50px;height:1px;background:var(--gold);margin:18px auto;"></div>
+      <p>Each Events Meets World event is a singular experience — thoughtfully designed, flawlessly executed, and unforgettable forever.</p>
+      <button class="btn1" onclick="go('contact')">Begin Your Story</button>
+    </div>
+  </div>
+
+  <section class="bp">
+    <div class="stag">How We Work</div>
+    <h2 class="sh">Our <em>Process</em></h2>
+    <div class="psteps">
+      <div class="ps"><div class="psn">01</div><h4>Discovery</h4><p>We listen deeply to understand your vision, values, and every detail that matters most to you.</p></div>
+      <div class="ps"><div class="psn">02</div><h4>Concept Design</h4><p>Our creative team develops a bespoke concept, mood boards, and a complete event blueprint.</p></div>
+      <div class="ps"><div class="psn">03</div><h4>Coordination</h4><p>We manage every vendor, timeline, and logistical detail with absolute precision and care.</p></div>
+      <div class="ps"><div class="psn">04</div><h4>Execution</h4><p>On the day, our team ensures everything runs flawlessly while you simply enjoy every moment.</p></div>
+    </div>
+  </section>
+
+  <section class="bc">
+    <div class="stag">Client Love</div>
+    <h2 class="sh">Words That <em>Inspire</em> Us</h2>
+    <div class="tgrid">
+      <div class="tc"><span class="qm">"</span><div class="stars">★★★★★</div><p>Events Meets World transformed our wedding into an absolute fairy tale. Every detail was considered, every moment perfect. Our guests are still talking about it two years later.</p><div class="ta"><img class="ta-img" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MCIgaGVpZ2h0PSI4MCIgdmlld0JveD0iMCAwIDgwIDgwIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiMxYTAwMDA7c3RvcC1vcGFjaXR5OjEiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSI1MCUiIHN0eWxlPSJzdG9wLWNvbG9yOiMyZDAwMDA7c3RvcC1vcGFjaXR5OjEiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMWEwMDAwO3N0b3Atb3BhY2l0eToxIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGZpbHRlciBpZD0ibiI+PGZlVHVyYnVsZW5jZSB0eXBlPSJmcmFjdGFsTm9pc2UiIGJhc2VGcmVxdWVuY3k9IjAuOSIgbnVtT2N0YXZlcz0iNCIgcmVzdWx0PSJub2lzZSIvPjxmZUNvbG9yTWF0cml4IHR5cGU9InNhdHVyYXRlIiB2YWx1ZXM9IjAiIGluPSJub2lzZSIgcmVzdWx0PSJncmV5Ii8+PGZlQ29tcG9zaXRlIG9wZXJhdG9yPSJpbiIgaW4yPSJTb3VyY2VHcmFwaGljIiByZXN1bHQ9ImNvbXAiLz48ZmVCbGVuZCBpbj0iU291cmNlR3JhcGhpYyIgaW4yPSJjb21wIiBtb2RlPSJtdWx0aXBseSIvPjwvZmlsdGVyPgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iODAiIGhlaWdodD0iODAiIGZpbGw9InVybCgjZykiLz4KICA8cmVjdCB3aWR0aD0iODAiIGhlaWdodD0iODAiIGZpbGw9InJnYmEoMCwwLDAsMC4xNSkiIGZpbHRlcj0idXJsKCNuKSIvPgogIDx0ZXh0IHg9IjUwJSIgeT0iNDclIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSIxMyIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwwLjE4KSIgZm9udC1zdHlsZT0iaXRhbGljIj48L3RleHQ+CiAgPHRleHQgeD0iNTAlIiB5PSI2MiUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjUiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC41NSkiIGxldHRlci1zcGFjaW5nPSIzIj48L3RleHQ+Cjwvc3ZnPg==" alt="Client"><div class="ta-info"><strong>Sophia &amp; James Hartwell</strong><span>Estate Wedding · Kent</span></div></div></div>
+      <div class="tc"><span class="qm">"</span><div class="stars">★★★★★</div><p>The annual gala Events Meets World produced for our foundation exceeded every expectation. Attendance was up 40%, and the energy in the room was electric. True professionals.</p><div class="ta"><img class="ta-img" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MCIgaGVpZ2h0PSI4MCIgdmlld0JveD0iMCAwIDgwIDgwIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiMwYTEwMjA7c3RvcC1vcGFjaXR5OjEiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSI1MCUiIHN0eWxlPSJzdG9wLWNvbG9yOiMxMjE4Mjg7c3RvcC1vcGFjaXR5OjEiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMGExMDIwO3N0b3Atb3BhY2l0eToxIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGZpbHRlciBpZD0ibiI+PGZlVHVyYnVsZW5jZSB0eXBlPSJmcmFjdGFsTm9pc2UiIGJhc2VGcmVxdWVuY3k9IjAuOSIgbnVtT2N0YXZlcz0iNCIgcmVzdWx0PSJub2lzZSIvPjxmZUNvbG9yTWF0cml4IHR5cGU9InNhdHVyYXRlIiB2YWx1ZXM9IjAiIGluPSJub2lzZSIgcmVzdWx0PSJncmV5Ii8+PGZlQ29tcG9zaXRlIG9wZXJhdG9yPSJpbiIgaW4yPSJTb3VyY2VHcmFwaGljIiByZXN1bHQ9ImNvbXAiLz48ZmVCbGVuZCBpbj0iU291cmNlR3JhcGhpYyIgaW4yPSJjb21wIiBtb2RlPSJtdWx0aXBseSIvPjwvZmlsdGVyPgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iODAiIGhlaWdodD0iODAiIGZpbGw9InVybCgjZykiLz4KICA8cmVjdCB3aWR0aD0iODAiIGhlaWdodD0iODAiIGZpbGw9InJnYmEoMCwwLDAsMC4xNSkiIGZpbHRlcj0idXJsKCNuKSIvPgogIDx0ZXh0IHg9IjUwJSIgeT0iNDclIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSIxMyIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwwLjE4KSIgZm9udC1zdHlsZT0iaXRhbGljIj48L3RleHQ+CiAgPHRleHQgeD0iNTAlIiB5PSI2MiUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjUiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC41NSkiIGxldHRlci1zcGFjaW5nPSIzIj48L3RleHQ+Cjwvc3ZnPg==" alt="Client"><div class="ta-info"><strong>Marcus Chen</strong><span>Director, Chen Foundation</span></div></div></div>
+      <div class="tc"><span class="qm">"</span><div class="stars">★★★★★</div><p>From our product launch to our year-end gala, Events Meets World has become our trusted creative partner. The attention to detail and ability to bring bold ideas to life is unmatched.</p><div class="ta"><img class="ta-img" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MCIgaGVpZ2h0PSI4MCIgdmlld0JveD0iMCAwIDgwIDgwIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiMxYTA1MTA7c3RvcC1vcGFjaXR5OjEiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSI1MCUiIHN0eWxlPSJzdG9wLWNvbG9yOiMyZDBhMTg7c3RvcC1vcGFjaXR5OjEiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMWEwNTEwO3N0b3Atb3BhY2l0eToxIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGZpbHRlciBpZD0ibiI+PGZlVHVyYnVsZW5jZSB0eXBlPSJmcmFjdGFsTm9pc2UiIGJhc2VGcmVxdWVuY3k9IjAuOSIgbnVtT2N0YXZlcz0iNCIgcmVzdWx0PSJub2lzZSIvPjxmZUNvbG9yTWF0cml4IHR5cGU9InNhdHVyYXRlIiB2YWx1ZXM9IjAiIGluPSJub2lzZSIgcmVzdWx0PSJncmV5Ii8+PGZlQ29tcG9zaXRlIG9wZXJhdG9yPSJpbiIgaW4yPSJTb3VyY2VHcmFwaGljIiByZXN1bHQ9ImNvbXAiLz48ZmVCbGVuZCBpbj0iU291cmNlR3JhcGhpYyIgaW4yPSJjb21wIiBtb2RlPSJtdWx0aXBseSIvPjwvZmlsdGVyPgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iODAiIGhlaWdodD0iODAiIGZpbGw9InVybCgjZykiLz4KICA8cmVjdCB3aWR0aD0iODAiIGhlaWdodD0iODAiIGZpbGw9InJnYmEoMCwwLDAsMC4xNSkiIGZpbHRlcj0idXJsKCNuKSIvPgogIDx0ZXh0IHg9IjUwJSIgeT0iNDclIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSIxMyIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwwLjE4KSIgZm9udC1zdHlsZT0iaXRhbGljIj48L3RleHQ+CiAgPHRleHQgeD0iNTAlIiB5PSI2MiUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjUiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC41NSkiIGxldHRlci1zcGFjaW5nPSIzIj48L3RleHQ+Cjwvc3ZnPg==" alt="Client"><div class="ta-info"><strong>Alexandra Voss</strong><span>CMO, Voss &amp; Partners</span></div></div></div>
+    </div>
+  </section>
+
+  <div class="cta">
+    <div class="stag" style="justify-content:center;">Begin Your Journey</div>
+    <h2>Ready to Create Something <em style="font-style:italic;color:var(--gold-l);">Extraordinary?</em></h2>
+    <p>Let's start with a conversation. Tell us your dream — we'll make it real.</p>
+    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;position:relative;">
+      <button class="btn1" onclick="go('contact')">Start Planning Today</button>
+      <button class="btn2" onclick="go('services')">View All Services</button>
+    </div>
+  </div>
+
+  <footer>
+    <div class="fgrid">
+      <div class="fb"><div class="logo" style="cursor:default;">Events Meets <em>World</em></div><p>Crafting unforgettable experiences across the UK and globe since 2010. Where vision meets flawless execution.</p><div class="soc"><span class="sl-link">in</span><span class="sl-link">𝕏</span><span class="sl-link">ig</span><span class="sl-link">fb</span></div><div class="nl-form" style="margin-top:18px;"><input type="email" placeholder="Your email"><button>Subscribe</button></div></div>
+      <div class="fc"><h4>Services</h4><ul><li><a onclick="go('services')">Weddings</a></li><li><a onclick="go('services')">Corporate Events</a></li><li><a onclick="go('services')">Social Celebrations</a></li><li><a onclick="go('services')">Gala Events</a></li><li><a onclick="go('services')">Destination Events</a></li><li><a onclick="go('services')">Design &amp; Styling</a></li></ul></div>
+      <div class="fc"><h4>Company</h4><ul><li><a onclick="go('home')">About Us</a></li><li><a onclick="go('blog')">Journal &amp; Blog</a></li><li><a onclick="go('contact')">Contact</a></li><li><a onclick="go('login')">Client Login</a></li><li><a>Careers</a></li></ul></div>
+      <div class="fc"><h4>Contact</h4><ul><li><a>📍 14 St Margaret's Street<br>Canterbury, CT1 2TH, UK</a></li><li><a>📞 +44 (0)1227 555 019</a></li><li><a>✉ hello@eventmeetsworld.co.uk</a></li><li style="margin-top:12px;font-size:.72rem;color:var(--muted);">Mon–Fri 9am–6pm GMT</li></ul></div>
+    </div>
+    <div class="fbot"><p>© 2026 Events Meets World, Canterbury, UK. All rights reserved.</p><div style="display:flex;gap:20px;"><a style="font-size:.7rem;color:var(--muted);cursor:pointer;">Privacy Policy</a><a style="font-size:.7rem;color:var(--muted);cursor:pointer;">Terms</a></div></div>
+  </footer>
+</div>
+
+<!-- ============================== SERVICES ============================== -->
+
+<div class="pg" id="pg-services">
+  <div class="ph">
+    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNDAwIiBoZWlnaHQ9IjUwMCIgdmlld0JveD0iMCAwIDE0MDAgNTAwIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiMxYTAwMDA7c3RvcC1vcGFjaXR5OjEiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSI1MCUiIHN0eWxlPSJzdG9wLWNvbG9yOiMyZDAwMDA7c3RvcC1vcGFjaXR5OjEiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMWEwMDAwO3N0b3Atb3BhY2l0eToxIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGZpbHRlciBpZD0ibiI+PGZlVHVyYnVsZW5jZSB0eXBlPSJmcmFjdGFsTm9pc2UiIGJhc2VGcmVxdWVuY3k9IjAuOSIgbnVtT2N0YXZlcz0iNCIgcmVzdWx0PSJub2lzZSIvPjxmZUNvbG9yTWF0cml4IHR5cGU9InNhdHVyYXRlIiB2YWx1ZXM9IjAiIGluPSJub2lzZSIgcmVzdWx0PSJncmV5Ii8+PGZlQ29tcG9zaXRlIG9wZXJhdG9yPSJpbiIgaW4yPSJTb3VyY2VHcmFwaGljIiByZXN1bHQ9ImNvbXAiLz48ZmVCbGVuZCBpbj0iU291cmNlR3JhcGhpYyIgaW4yPSJjb21wIiBtb2RlPSJtdWx0aXBseSIvPjwvZmlsdGVyPgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iMTQwMCIgaGVpZ2h0PSI1MDAiIGZpbGw9InVybCgjZykiLz4KICA8cmVjdCB3aWR0aD0iMTQwMCIgaGVpZ2h0PSI1MDAiIGZpbGw9InJnYmEoMCwwLDAsMC4xNSkiIGZpbHRlcj0idXJsKCNuKSIvPgogIDx0ZXh0IHg9IjUwJSIgeT0iNDclIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSI4MyIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwwLjE4KSIgZm9udC1zdHlsZT0iaXRhbGljIj7il4Y8L3RleHQ+CiAgPHRleHQgeD0iNTAlIiB5PSI2MiUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjM1IiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuNTUpIiBsZXR0ZXItc3BhY2luZz0iMyI+T1VSIFNFUlZJQ0VTPC90ZXh0Pgo8L3N2Zz4=" alt="Services">
+    <div class="ph-ov"></div>
+    <div class="ph-c"><div class="bcnav"><span onclick="go('home')">Home</span> / Services</div><h1>Our <em>Services</em> &amp;<br>Specialisations</h1></div>
+  </div>
+
+  <section class="bp" style="padding-bottom:0;">
+    <div style="max-width:580px;margin-bottom:54px;">
+      <div class="stag">Full-Spectrum Planning</div>
+      <h2 class="sh">Every Event, <em>Elevated</em></h2>
+      <p class="sp">End-to-end event management backed by our in-house creative studio and global vendor network — based in Canterbury, serving the world.</p>
+    </div>
+    <div class="sdc"><div class="sdi"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5MDAiIGhlaWdodD0iNTAwIiB2aWV3Qm94PSIwIDAgOTAwIDUwMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMWEwMDAwO3N0b3Atb3BhY2l0eToxIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iNTAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMmQwMDAwO3N0b3Atb3BhY2l0eToxIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3R5bGU9InN0b3AtY29sb3I6IzFhMDAwMDtzdG9wLW9wYWNpdHk6MSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxmaWx0ZXIgaWQ9Im4iPjxmZVR1cmJ1bGVuY2UgdHlwZT0iZnJhY3RhbE5vaXNlIiBiYXNlRnJlcXVlbmN5PSIwLjkiIG51bU9jdGF2ZXM9IjQiIHJlc3VsdD0ibm9pc2UiLz48ZmVDb2xvck1hdHJpeCB0eXBlPSJzYXR1cmF0ZSIgdmFsdWVzPSIwIiBpbj0ibm9pc2UiIHJlc3VsdD0iZ3JleSIvPjxmZUNvbXBvc2l0ZSBvcGVyYXRvcj0iaW4iIGluMj0iU291cmNlR3JhcGhpYyIgcmVzdWx0PSJjb21wIi8+PGZlQmxlbmQgaW49IlNvdXJjZUdyYXBoaWMiIGluMj0iY29tcCIgbW9kZT0ibXVsdGlwbHkiLz48L2ZpbHRlcj4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjkwMCIgaGVpZ2h0PSI1MDAiIGZpbGw9InVybCgjZykiLz4KICA8cmVjdCB3aWR0aD0iOTAwIiBoZWlnaHQ9IjUwMCIgZmlsbD0icmdiYSgwLDAsMCwwLjE1KSIgZmlsdGVyPSJ1cmwoI24pIi8+CiAgPHRleHQgeD0iNTAlIiB5PSI0NyUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjgzIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMTgpIiBmb250LXN0eWxlPSJpdGFsaWMiPvCfko08L3RleHQ+CiAgPHRleHQgeD0iNTAlIiB5PSI2MiUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjM1IiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuNTUpIiBsZXR0ZXItc3BhY2luZz0iMyI+V0VERElOR1M8L3RleHQ+Cjwvc3ZnPg==" alt="Weddings"></div><div class="sdt"><span class="sc-ico">💍</span><h2>Weddings &amp; Ceremonies</h2><p>Your wedding day is life's most important celebration. Our bridal specialists guide you through every decision — from venue selection to the final sendoff — ensuring the day unfolds exactly as imagined.</p><p>We work across all budgets, from chic micro-weddings to multi-day destination affairs.</p><ul class="sf"><li>Full-service planning &amp; day-of coordination</li><li>Venue sourcing &amp; contract negotiation</li><li>Bespoke floral &amp; décor design</li><li>Catering management &amp; menu curation</li><li>Entertainment &amp; live music booking</li><li>Photography &amp; videography direction</li></ul></div></div>
+    <div class="sdc"><div class="sdi"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5MDAiIGhlaWdodD0iNTAwIiB2aWV3Qm94PSIwIDAgOTAwIDUwMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMDgwZDE0O3N0b3Atb3BhY2l0eToxIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iNTAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMGYxNTIwO3N0b3Atb3BhY2l0eToxIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3R5bGU9InN0b3AtY29sb3I6IzA4MGQxNDtzdG9wLW9wYWNpdHk6MSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxmaWx0ZXIgaWQ9Im4iPjxmZVR1cmJ1bGVuY2UgdHlwZT0iZnJhY3RhbE5vaXNlIiBiYXNlRnJlcXVlbmN5PSIwLjkiIG51bU9jdGF2ZXM9IjQiIHJlc3VsdD0ibm9pc2UiLz48ZmVDb2xvck1hdHJpeCB0eXBlPSJzYXR1cmF0ZSIgdmFsdWVzPSIwIiBpbj0ibm9pc2UiIHJlc3VsdD0iZ3JleSIvPjxmZUNvbXBvc2l0ZSBvcGVyYXRvcj0iaW4iIGluMj0iU291cmNlR3JhcGhpYyIgcmVzdWx0PSJjb21wIi8+PGZlQmxlbmQgaW49IlNvdXJjZUdyYXBoaWMiIGluMj0iY29tcCIgbW9kZT0ibXVsdGlwbHkiLz48L2ZpbHRlcj4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjkwMCIgaGVpZ2h0PSI1MDAiIGZpbGw9InVybCgjZykiLz4KICA8cmVjdCB3aWR0aD0iOTAwIiBoZWlnaHQ9IjUwMCIgZmlsbD0icmdiYSgwLDAsMCwwLjE1KSIgZmlsdGVyPSJ1cmwoI24pIi8+CiAgPHRleHQgeD0iNTAlIiB5PSI0NyUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjgzIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMTgpIiBmb250LXN0eWxlPSJpdGFsaWMiPvCfj6I8L3RleHQ+CiAgPHRleHQgeD0iNTAlIiB5PSI2MiUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjM1IiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuNTUpIiBsZXR0ZXItc3BhY2luZz0iMyI+Q09SUE9SQVRFPC90ZXh0Pgo8L3N2Zz4=" alt="Corporate"></div><div class="sdt"><span class="sc-ico">🏢</span><h2>Corporate Events</h2><p>In business, every impression counts. We design corporate events that amplify your brand story, engage your audience, and deliver measurable results — from boardroom to ballroom.</p><ul class="sf"><li>Conference &amp; summit management</li><li>Product launches &amp; brand activations</li><li>Award ceremonies &amp; company galas</li><li>Team building &amp; executive retreats</li><li>AV production &amp; live streaming</li><li>On-site logistics &amp; staffing</li></ul></div></div>
+    <div class="sdc"><div class="sdi"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5MDAiIGhlaWdodD0iNTAwIiB2aWV3Qm94PSIwIDAgOTAwIDUwMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMDgwNTEwO3N0b3Atb3BhY2l0eToxIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iNTAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMTIwYTFlO3N0b3Atb3BhY2l0eToxIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3R5bGU9InN0b3AtY29sb3I6IzA4MDUxMDtzdG9wLW9wYWNpdHk6MSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxmaWx0ZXIgaWQ9Im4iPjxmZVR1cmJ1bGVuY2UgdHlwZT0iZnJhY3RhbE5vaXNlIiBiYXNlRnJlcXVlbmN5PSIwLjkiIG51bU9jdGF2ZXM9IjQiIHJlc3VsdD0ibm9pc2UiLz48ZmVDb2xvck1hdHJpeCB0eXBlPSJzYXR1cmF0ZSIgdmFsdWVzPSIwIiBpbj0ibm9pc2UiIHJlc3VsdD0iZ3JleSIvPjxmZUNvbXBvc2l0ZSBvcGVyYXRvcj0iaW4iIGluMj0iU291cmNlR3JhcGhpYyIgcmVzdWx0PSJjb21wIi8+PGZlQmxlbmQgaW49IlNvdXJjZUdyYXBoaWMiIGluMj0iY29tcCIgbW9kZT0ibXVsdGlwbHkiLz48L2ZpbHRlcj4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjkwMCIgaGVpZ2h0PSI1MDAiIGZpbGw9InVybCgjZykiLz4KICA8cmVjdCB3aWR0aD0iOTAwIiBoZWlnaHQ9IjUwMCIgZmlsbD0icmdiYSgwLDAsMCwwLjE1KSIgZmlsdGVyPSJ1cmwoI24pIi8+CiAgPHRleHQgeD0iNTAlIiB5PSI0NyUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjgzIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMTgpIiBmb250LXN0eWxlPSJpdGFsaWMiPvCfjok8L3RleHQ+CiAgPHRleHQgeD0iNTAlIiB5PSI2MiUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjM1IiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuNTUpIiBsZXR0ZXItc3BhY2luZz0iMyI+Q0VMRUJSQVRJT05TPC90ZXh0Pgo8L3N2Zz4=" alt="Celebrations"></div><div class="sdt"><span class="sc-ico">🎉</span><h2>Social Celebrations</h2><p>Life's milestones deserve to be celebrated in style. From elegant birthday parties to surprise anniversary events, we handle every detail so you can be fully present in every moment.</p><ul class="sf"><li>Birthday parties (all ages &amp; scales)</li><li>Anniversary &amp; vow renewal ceremonies</li><li>Baby showers &amp; gender reveals</li><li>Graduation &amp; retirement celebrations</li><li>Holiday parties &amp; seasonal events</li><li>Custom entertainment &amp; theming</li></ul></div></div>
+    <div class="sdc"><div class="sdi"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5MDAiIGhlaWdodD0iNTAwIiB2aWV3Qm94PSIwIDAgOTAwIDUwMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMDgwOTBhO3N0b3Atb3BhY2l0eToxIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iNTAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMTQxNjBmO3N0b3Atb3BhY2l0eToxIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3R5bGU9InN0b3AtY29sb3I6IzA4MDkwYTtzdG9wLW9wYWNpdHk6MSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxmaWx0ZXIgaWQ9Im4iPjxmZVR1cmJ1bGVuY2UgdHlwZT0iZnJhY3RhbE5vaXNlIiBiYXNlRnJlcXVlbmN5PSIwLjkiIG51bU9jdGF2ZXM9IjQiIHJlc3VsdD0ibm9pc2UiLz48ZmVDb2xvck1hdHJpeCB0eXBlPSJzYXR1cmF0ZSIgdmFsdWVzPSIwIiBpbj0ibm9pc2UiIHJlc3VsdD0iZ3JleSIvPjxmZUNvbXBvc2l0ZSBvcGVyYXRvcj0iaW4iIGluMj0iU291cmNlR3JhcGhpYyIgcmVzdWx0PSJjb21wIi8+PGZlQmxlbmQgaW49IlNvdXJjZUdyYXBoaWMiIGluMj0iY29tcCIgbW9kZT0ibXVsdGlwbHkiLz48L2ZpbHRlcj4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjkwMCIgaGVpZ2h0PSI1MDAiIGZpbGw9InVybCgjZykiLz4KICA8cmVjdCB3aWR0aD0iOTAwIiBoZWlnaHQ9IjUwMCIgZmlsbD0icmdiYSgwLDAsMCwwLjE1KSIgZmlsdGVyPSJ1cmwoI24pIi8+CiAgPHRleHQgeD0iNTAlIiB5PSI0NyUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjgzIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMTgpIiBmb250LXN0eWxlPSJpdGFsaWMiPvCfjq08L3RleHQ+CiAgPHRleHQgeD0iNTAlIiB5PSI2MiUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjM1IiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuNTUpIiBsZXR0ZXItc3BhY2luZz0iMyI+R0FMQVM8L3RleHQ+Cjwvc3ZnPg==" alt="Galas"></div><div class="sdt"><span class="sc-ico">🎭</span><h2>Gala &amp; Charity Events</h2><p>A successful gala creates emotion that moves guests to action. We design charity events that raise both funds and awareness with production values befitting your cause's importance.</p><ul class="sf"><li>Fundraising strategy &amp; auction management</li><li>Seating &amp; table planning</li><li>Keynote &amp; celebrity speaker coordination</li><li>Donor recognition programmes</li><li>Post-event reporting &amp; analytics</li></ul></div></div>
+    <div class="sdc"><div class="sdi"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5MDAiIGhlaWdodD0iNTAwIiB2aWV3Qm94PSIwIDAgOTAwIDUwMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMGEwMDAwO3N0b3Atb3BhY2l0eToxIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iNTAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMWEwMDAwO3N0b3Atb3BhY2l0eToxIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3R5bGU9InN0b3AtY29sb3I6IzBhMDAwMDtzdG9wLW9wYWNpdHk6MSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxmaWx0ZXIgaWQ9Im4iPjxmZVR1cmJ1bGVuY2UgdHlwZT0iZnJhY3RhbE5vaXNlIiBiYXNlRnJlcXVlbmN5PSIwLjkiIG51bU9jdGF2ZXM9IjQiIHJlc3VsdD0ibm9pc2UiLz48ZmVDb2xvck1hdHJpeCB0eXBlPSJzYXR1cmF0ZSIgdmFsdWVzPSIwIiBpbj0ibm9pc2UiIHJlc3VsdD0iZ3JleSIvPjxmZUNvbXBvc2l0ZSBvcGVyYXRvcj0iaW4iIGluMj0iU291cmNlR3JhcGhpYyIgcmVzdWx0PSJjb21wIi8+PGZlQmxlbmQgaW49IlNvdXJjZUdyYXBoaWMiIGluMj0iY29tcCIgbW9kZT0ibXVsdGlwbHkiLz48L2ZpbHRlcj4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjkwMCIgaGVpZ2h0PSI1MDAiIGZpbGw9InVybCgjZykiLz4KICA8cmVjdCB3aWR0aD0iOTAwIiBoZWlnaHQ9IjUwMCIgZmlsbD0icmdiYSgwLDAsMCwwLjE1KSIgZmlsdGVyPSJ1cmwoI24pIi8+CiAgPHRleHQgeD0iNTAlIiB5PSI0NyUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjgzIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMTgpIiBmb250LXN0eWxlPSJpdGFsaWMiPvCfjL88L3RleHQ+CiAgPHRleHQgeD0iNTAlIiB5PSI2MiUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjM1IiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuNTUpIiBsZXR0ZXItc3BhY2luZz0iMyI+REVTVElOQVRJT05TPC90ZXh0Pgo8L3N2Zz4=" alt="Destination"></div><div class="sdt"><span class="sc-ico">🌿</span><h2>Destination Events</h2><p>From the English countryside to the Amalfi Coast, our destination specialists coordinate every detail across borders. You simply arrive and immerse yourself in the experience.</p><ul class="sf"><li>International venue sourcing &amp; site visits</li><li>Local vendor partnerships worldwide</li><li>Travel &amp; accommodation blocks</li><li>Permit &amp; legal compliance</li><li>Multilingual on-site event team</li><li>Guest experience programmes</li></ul></div></div>
+    <div class="sdc"><div class="sdi"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5MDAiIGhlaWdodD0iNTAwIiB2aWV3Qm94PSIwIDAgOTAwIDUwMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMmQwMDAwO3N0b3Atb3BhY2l0eToxIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iNTAlIiBzdHlsZT0ic3RvcC1jb2xvcjojM2QwMDAwO3N0b3Atb3BhY2l0eToxIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3R5bGU9InN0b3AtY29sb3I6IzJkMDAwMDtzdG9wLW9wYWNpdHk6MSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxmaWx0ZXIgaWQ9Im4iPjxmZVR1cmJ1bGVuY2UgdHlwZT0iZnJhY3RhbE5vaXNlIiBiYXNlRnJlcXVlbmN5PSIwLjkiIG51bU9jdGF2ZXM9IjQiIHJlc3VsdD0ibm9pc2UiLz48ZmVDb2xvck1hdHJpeCB0eXBlPSJzYXR1cmF0ZSIgdmFsdWVzPSIwIiBpbj0ibm9pc2UiIHJlc3VsdD0iZ3JleSIvPjxmZUNvbXBvc2l0ZSBvcGVyYXRvcj0iaW4iIGluMj0iU291cmNlR3JhcGhpYyIgcmVzdWx0PSJjb21wIi8+PGZlQmxlbmQgaW49IlNvdXJjZUdyYXBoaWMiIGluMj0iY29tcCIgbW9kZT0ibXVsdGlwbHkiLz48L2ZpbHRlcj4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjkwMCIgaGVpZ2h0PSI1MDAiIGZpbGw9InVybCgjZykiLz4KICA8cmVjdCB3aWR0aD0iOTAwIiBoZWlnaHQ9IjUwMCIgZmlsbD0icmdiYSgwLDAsMCwwLjE1KSIgZmlsdGVyPSJ1cmwoI24pIi8+CiAgPHRleHQgeD0iNTAlIiB5PSI0NyUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjgzIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMTgpIiBmb250LXN0eWxlPSJpdGFsaWMiPvCfjqg8L3RleHQ+CiAgPHRleHQgeD0iNTAlIiB5PSI2MiUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjM1IiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuNTUpIiBsZXR0ZXItc3BhY2luZz0iMyI+REVTSUdOPC90ZXh0Pgo8L3N2Zz4=" alt="Design"></div><div class="sdt"><span class="sc-ico">🎨</span><h2>Creative Design &amp; Styling</h2><p>Our in-house studio develops bespoke visual concepts — from dramatic floral installations to custom lighting rigs and hand-crafted centrepieces that transform any space into a world of wonder.</p><ul class="sf"><li>Bespoke floral installations</li><li>Architectural lighting design</li><li>Custom furniture &amp; prop sourcing</li><li>Stationery &amp; signage design</li><li>Linen, tableware &amp; place setting curation</li><li>On-site styling &amp; set dressing</li></ul></div></div>
+  </section>
+
+  <div class="mosaic">
+    <div class="ibox"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iNDAwIiB2aWV3Qm94PSIwIDAgNjAwIDQwMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMWEwMDAwO3N0b3Atb3BhY2l0eToxIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iNTAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMmQwMDAwO3N0b3Atb3BhY2l0eToxIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3R5bGU9InN0b3AtY29sb3I6IzFhMDAwMDtzdG9wLW9wYWNpdHk6MSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxmaWx0ZXIgaWQ9Im4iPjxmZVR1cmJ1bGVuY2UgdHlwZT0iZnJhY3RhbE5vaXNlIiBiYXNlRnJlcXVlbmN5PSIwLjkiIG51bU9jdGF2ZXM9IjQiIHJlc3VsdD0ibm9pc2UiLz48ZmVDb2xvck1hdHJpeCB0eXBlPSJzYXR1cmF0ZSIgdmFsdWVzPSIwIiBpbj0ibm9pc2UiIHJlc3VsdD0iZ3JleSIvPjxmZUNvbXBvc2l0ZSBvcGVyYXRvcj0iaW4iIGluMj0iU291cmNlR3JhcGhpYyIgcmVzdWx0PSJjb21wIi8+PGZlQmxlbmQgaW49IlNvdXJjZUdyYXBoaWMiIGluMj0iY29tcCIgbW9kZT0ibXVsdGlwbHkiLz48L2ZpbHRlcj4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjYwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9InVybCgjZykiLz4KICA8cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjQwMCIgZmlsbD0icmdiYSgwLDAsMCwwLjE1KSIgZmlsdGVyPSJ1cmwoI24pIi8+CiAgPHRleHQgeD0iNTAlIiB5PSI0NyUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjY2IiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMTgpIiBmb250LXN0eWxlPSJpdGFsaWMiPvCfko08L3RleHQ+CiAgPHRleHQgeD0iNTAlIiB5PSI2MiUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjI4IiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuNTUpIiBsZXR0ZXItc3BhY2luZz0iMyI+V0VERElORzwvdGV4dD4KPC9zdmc+" alt="Event"></div>
+    <div class="ibox"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MDAiIGhlaWdodD0iMjUwIiB2aWV3Qm94PSIwIDAgNTAwIDI1MCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMWEwMDAwO3N0b3Atb3BhY2l0eToxIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iNTAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMmQwMDAwO3N0b3Atb3BhY2l0eToxIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3R5bGU9InN0b3AtY29sb3I6IzFhMDAwMDtzdG9wLW9wYWNpdHk6MSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxmaWx0ZXIgaWQ9Im4iPjxmZVR1cmJ1bGVuY2UgdHlwZT0iZnJhY3RhbE5vaXNlIiBiYXNlRnJlcXVlbmN5PSIwLjkiIG51bU9jdGF2ZXM9IjQiIHJlc3VsdD0ibm9pc2UiLz48ZmVDb2xvck1hdHJpeCB0eXBlPSJzYXR1cmF0ZSIgdmFsdWVzPSIwIiBpbj0ibm9pc2UiIHJlc3VsdD0iZ3JleSIvPjxmZUNvbXBvc2l0ZSBvcGVyYXRvcj0iaW4iIGluMj0iU291cmNlR3JhcGhpYyIgcmVzdWx0PSJjb21wIi8+PGZlQmxlbmQgaW49IlNvdXJjZUdyYXBoaWMiIGluMj0iY29tcCIgbW9kZT0ibXVsdGlwbHkiLz48L2ZpbHRlcj4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjUwMCIgaGVpZ2h0PSIyNTAiIGZpbGw9InVybCgjZykiLz4KICA8cmVjdCB3aWR0aD0iNTAwIiBoZWlnaHQ9IjI1MCIgZmlsbD0icmdiYSgwLDAsMCwwLjE1KSIgZmlsdGVyPSJ1cmwoI24pIi8+CiAgPHRleHQgeD0iNTAlIiB5PSI0NyUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjQxIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMTgpIiBmb250LXN0eWxlPSJpdGFsaWMiPvCfla88L3RleHQ+CiAgPHRleHQgeD0iNTAlIiB5PSI2MiUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjE3IiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuNTUpIiBsZXR0ZXItc3BhY2luZz0iMyI+QkFOUVVFVDwvdGV4dD4KPC9zdmc+" alt="Event"></div>
+    <div class="ibox"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MDAiIGhlaWdodD0iMjUwIiB2aWV3Qm94PSIwIDAgNTAwIDI1MCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMDgwNTEwO3N0b3Atb3BhY2l0eToxIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iNTAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMTIwYTFlO3N0b3Atb3BhY2l0eToxIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3R5bGU9InN0b3AtY29sb3I6IzA4MDUxMDtzdG9wLW9wYWNpdHk6MSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxmaWx0ZXIgaWQ9Im4iPjxmZVR1cmJ1bGVuY2UgdHlwZT0iZnJhY3RhbE5vaXNlIiBiYXNlRnJlcXVlbmN5PSIwLjkiIG51bU9jdGF2ZXM9IjQiIHJlc3VsdD0ibm9pc2UiLz48ZmVDb2xvck1hdHJpeCB0eXBlPSJzYXR1cmF0ZSIgdmFsdWVzPSIwIiBpbj0ibm9pc2UiIHJlc3VsdD0iZ3JleSIvPjxmZUNvbXBvc2l0ZSBvcGVyYXRvcj0iaW4iIGluMj0iU291cmNlR3JhcGhpYyIgcmVzdWx0PSJjb21wIi8+PGZlQmxlbmQgaW49IlNvdXJjZUdyYXBoaWMiIGluMj0iY29tcCIgbW9kZT0ibXVsdGlwbHkiLz48L2ZpbHRlcj4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjUwMCIgaGVpZ2h0PSIyNTAiIGZpbGw9InVybCgjZykiLz4KICA8cmVjdCB3aWR0aD0iNTAwIiBoZWlnaHQ9IjI1MCIgZmlsbD0icmdiYSgwLDAsMCwwLjE1KSIgZmlsdGVyPSJ1cmwoI24pIi8+CiAgPHRleHQgeD0iNTAlIiB5PSI0NyUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjQxIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMTgpIiBmb250LXN0eWxlPSJpdGFsaWMiPuKcqDwvdGV4dD4KICA8dGV4dCB4PSI1MCUiIHk9IjYyJSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iMTciIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC41NSkiIGxldHRlci1zcGFjaW5nPSIzIj5QQVJUWTwvdGV4dD4KPC9zdmc+" alt="Event"></div>
+    <div class="ibox"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iNDAwIiB2aWV3Qm94PSIwIDAgNjAwIDQwMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMDgwOTBhO3N0b3Atb3BhY2l0eToxIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iNTAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMTQxNjBmO3N0b3Atb3BhY2l0eToxIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3R5bGU9InN0b3AtY29sb3I6IzA4MDkwYTtzdG9wLW9wYWNpdHk6MSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxmaWx0ZXIgaWQ9Im4iPjxmZVR1cmJ1bGVuY2UgdHlwZT0iZnJhY3RhbE5vaXNlIiBiYXNlRnJlcXVlbmN5PSIwLjkiIG51bU9jdGF2ZXM9IjQiIHJlc3VsdD0ibm9pc2UiLz48ZmVDb2xvck1hdHJpeCB0eXBlPSJzYXR1cmF0ZSIgdmFsdWVzPSIwIiBpbj0ibm9pc2UiIHJlc3VsdD0iZ3JleSIvPjxmZUNvbXBvc2l0ZSBvcGVyYXRvcj0iaW4iIGluMj0iU291cmNlR3JhcGhpYyIgcmVzdWx0PSJjb21wIi8+PGZlQmxlbmQgaW49IlNvdXJjZUdyYXBoaWMiIGluMj0iY29tcCIgbW9kZT0ibXVsdGlwbHkiLz48L2ZpbHRlcj4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjYwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9InVybCgjZykiLz4KICA8cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjQwMCIgZmlsbD0icmdiYSgwLDAsMCwwLjE1KSIgZmlsdGVyPSJ1cmwoI24pIi8+CiAgPHRleHQgeD0iNTAlIiB5PSI0NyUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjY2IiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMTgpIiBmb250LXN0eWxlPSJpdGFsaWMiPvCfjb08L3RleHQ+CiAgPHRleHQgeD0iNTAlIiB5PSI2MiUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjI4IiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuNTUpIiBsZXR0ZXItc3BhY2luZz0iMyI+RElOSU5HPC90ZXh0Pgo8L3N2Zz4=" alt="Event"></div>
+    <div class="ibox"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MDAiIGhlaWdodD0iMjUwIiB2aWV3Qm94PSIwIDAgNTAwIDI1MCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMmQwMDAwO3N0b3Atb3BhY2l0eToxIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iNTAlIiBzdHlsZT0ic3RvcC1jb2xvcjojM2QwMDAwO3N0b3Atb3BhY2l0eToxIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3R5bGU9InN0b3AtY29sb3I6IzJkMDAwMDtzdG9wLW9wYWNpdHk6MSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxmaWx0ZXIgaWQ9Im4iPjxmZVR1cmJ1bGVuY2UgdHlwZT0iZnJhY3RhbE5vaXNlIiBiYXNlRnJlcXVlbmN5PSIwLjkiIG51bU9jdGF2ZXM9IjQiIHJlc3VsdD0ibm9pc2UiLz48ZmVDb2xvck1hdHJpeCB0eXBlPSJzYXR1cmF0ZSIgdmFsdWVzPSIwIiBpbj0ibm9pc2UiIHJlc3VsdD0iZ3JleSIvPjxmZUNvbXBvc2l0ZSBvcGVyYXRvcj0iaW4iIGluMj0iU291cmNlR3JhcGhpYyIgcmVzdWx0PSJjb21wIi8+PGZlQmxlbmQgaW49IlNvdXJjZUdyYXBoaWMiIGluMj0iY29tcCIgbW9kZT0ibXVsdGlwbHkiLz48L2ZpbHRlcj4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjUwMCIgaGVpZ2h0PSIyNTAiIGZpbGw9InVybCgjZykiLz4KICA8cmVjdCB3aWR0aD0iNTAwIiBoZWlnaHQ9IjI1MCIgZmlsbD0icmdiYSgwLDAsMCwwLjE1KSIgZmlsdGVyPSJ1cmwoI24pIi8+CiAgPHRleHQgeD0iNTAlIiB5PSI0NyUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjQxIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMTgpIiBmb250LXN0eWxlPSJpdGFsaWMiPvCfjLg8L3RleHQ+CiAgPHRleHQgeD0iNTAlIiB5PSI2MiUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjE3IiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuNTUpIiBsZXR0ZXItc3BhY2luZz0iMyI+RkxPUkFMUzwvdGV4dD4KPC9zdmc+" alt="Event"></div>
+    <div class="ibox"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MDAiIGhlaWdodD0iMjUwIiB2aWV3Qm94PSIwIDAgNTAwIDI1MCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMDUwODEwO3N0b3Atb3BhY2l0eToxIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iNTAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMGExMDIwO3N0b3Atb3BhY2l0eToxIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3R5bGU9InN0b3AtY29sb3I6IzA1MDgxMDtzdG9wLW9wYWNpdHk6MSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxmaWx0ZXIgaWQ9Im4iPjxmZVR1cmJ1bGVuY2UgdHlwZT0iZnJhY3RhbE5vaXNlIiBiYXNlRnJlcXVlbmN5PSIwLjkiIG51bU9jdGF2ZXM9IjQiIHJlc3VsdD0ibm9pc2UiLz48ZmVDb2xvck1hdHJpeCB0eXBlPSJzYXR1cmF0ZSIgdmFsdWVzPSIwIiBpbj0ibm9pc2UiIHJlc3VsdD0iZ3JleSIvPjxmZUNvbXBvc2l0ZSBvcGVyYXRvcj0iaW4iIGluMj0iU291cmNlR3JhcGhpYyIgcmVzdWx0PSJjb21wIi8+PGZlQmxlbmQgaW49IlNvdXJjZUdyYXBoaWMiIGluMj0iY29tcCIgbW9kZT0ibXVsdGlwbHkiLz48L2ZpbHRlcj4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjUwMCIgaGVpZ2h0PSIyNTAiIGZpbGw9InVybCgjZykiLz4KICA8cmVjdCB3aWR0aD0iNTAwIiBoZWlnaHQ9IjI1MCIgZmlsbD0icmdiYSgwLDAsMCwwLjE1KSIgZmlsdGVyPSJ1cmwoI24pIi8+CiAgPHRleHQgeD0iNTAlIiB5PSI0NyUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjQxIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMTgpIiBmb250LXN0eWxlPSJpdGFsaWMiPvCfjq08L3RleHQ+CiAgPHRleHQgeD0iNTAlIiB5PSI2MiUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjE3IiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuNTUpIiBsZXR0ZXItc3BhY2luZz0iMyI+RVZFTlRTPC90ZXh0Pgo8L3N2Zz4=" alt="Event"></div>
+  </div>
+
+  <section class="bc">
+    <div style="text-align:center;max-width:540px;margin:0 auto;">
+      <div class="stag" style="justify-content:center;">Investment</div>
+      <h2 class="sh" style="text-align:center;">Choose Your <em>Package</em></h2>
+      <p class="sp" style="margin:0 auto;text-align:center;">Transparent pricing for every event scale. Every package includes our signature concierge experience.</p>
+    </div>
+    <div class="pgrid">
+      <div class="pc"><div class="pname">Essentials</div><div class="pprice"><strong>£3,800</strong> starting from</div><ul class="pfl"><li>Initial concept consultation</li><li>Venue scouting (up to 3 options)</li><li>Vendor coordination</li><li>Day-of event coordinator</li><li>Timeline management</li><li>Email support (30 days)</li></ul><button class="btn2" onclick="go('contact')" style="width:100%;">Get Started</button></div>
+      <div class="pc feat"><div class="pb">Most Popular</div><div class="pname">Signature</div><div class="pprice"><strong>£9,500</strong> starting from</div><ul class="pfl"><li>Full planning &amp; design service</li><li>Unlimited vendor coordination</li><li>Custom décor concept &amp; styling</li><li>2 dedicated coordinators</li><li>Catering &amp; menu consultation</li><li>Entertainment booking</li><li>Day-of team (8 hours)</li><li>Post-event debrief</li></ul><button class="btn1" onclick="go('contact')" style="width:100%;">Choose Signature</button></div>
+      <div class="pc"><div class="pname">Prestige</div><div class="pprice"><strong>£22,000</strong> starting from</div><ul class="pfl"><li>Everything in Signature</li><li>Dedicated creative director</li><li>International venue access</li><li>Custom art installations</li><li>Celebrity sourcing</li><li>Full media &amp; PR support</li><li>Unlimited team hours</li><li>Lifetime VIP membership</li></ul><button class="btn2" onclick="go('contact')" style="width:100%;">Enquire Now</button></div>
+    </div>
+  </section>
+
+  <section class="bp">
+    <div class="stag">The People Behind the Magic</div>
+    <h2 class="sh">Meet Our <em>Creative Team</em></h2>
+    <div class="tteam">
+      <div class="tm"><div class="tm-iw"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iNDAwIiB2aWV3Qm94PSIwIDAgNDAwIDQwMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMWEwMDAwO3N0b3Atb3BhY2l0eToxIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iNTAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMmQwMDAwO3N0b3Atb3BhY2l0eToxIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3R5bGU9InN0b3AtY29sb3I6IzFhMDAwMDtzdG9wLW9wYWNpdHk6MSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9InVybCgjZykiLz4KICA8Y2lyY2xlIGN4PSIyMDAiIGN5PSIxNTUiIHI9IjYwIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMTIpIi8+CiAgPGNpcmNsZSBjeD0iMjAwIiBjeT0iMTQ1IiByPSIzOCIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwwLjE4KSIvPgogIDxlbGxpcHNlIGN4PSIyMDAiIGN5PSIzMTAiIHJ4PSI5MCIgcnk9IjYwIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMSkiLz4KICA8dGV4dCB4PSI1MCUiIHk9Ijg4JSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iMjgiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC45KSIgbGV0dGVyLXNwYWNpbmc9IjMiIGZvbnQtd2VpZ2h0PSJib2xkIj5TSURIQU5USDwvdGV4dD4KPC9zdmc+" alt="Isabelle"><div class="tm-ov"><div class="tmsoc"><a href="#">in</a><a href="#">𝕏</a></div></div></div><h3>Sidhanth</h3><span>Founder &amp; Creative Director</span></div>
+      <div class="tm"><div class="tm-iw"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iNDAwIiB2aWV3Qm94PSIwIDAgNDAwIDQwMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMGEwZjFhO3N0b3Atb3BhY2l0eToxIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iNTAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMGYxYTJkO3N0b3Atb3BhY2l0eToxIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3R5bGU9InN0b3AtY29sb3I6IzBhMGYxYTtzdG9wLW9wYWNpdHk6MSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9InVybCgjZykiLz4KICA8Y2lyY2xlIGN4PSIyMDAiIGN5PSIxNTUiIHI9IjYwIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMTIpIi8+CiAgPGNpcmNsZSBjeD0iMjAwIiBjeT0iMTQ1IiByPSIzOCIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwwLjE4KSIvPgogIDxlbGxpcHNlIGN4PSIyMDAiIGN5PSIzMTAiIHJ4PSI5MCIgcnk9IjYwIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMSkiLz4KICA8dGV4dCB4PSI1MCUiIHk9Ijg4JSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iMjgiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC45KSIgbGV0dGVyLXNwYWNpbmc9IjMiIGZvbnQtd2VpZ2h0PSJib2xkIj5ERVM8L3RleHQ+Cjwvc3ZnPg==" alt="Marcus"><div class="tm-ov"><div class="tmsoc"><a href="#">in</a><a href="#">𝕏</a></div></div></div><h3>Des</h3><span>Head of Operations</span></div>
+      <div class="tm"><div class="tm-iw"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iNDAwIiB2aWV3Qm94PSIwIDAgNDAwIDQwMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMWEwNTEwO3N0b3Atb3BhY2l0eToxIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iNTAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMmQwYTFhO3N0b3Atb3BhY2l0eToxIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3R5bGU9InN0b3AtY29sb3I6IzFhMDUxMDtzdG9wLW9wYWNpdHk6MSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9InVybCgjZykiLz4KICA8Y2lyY2xlIGN4PSIyMDAiIGN5PSIxNTUiIHI9IjYwIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMTIpIi8+CiAgPGNpcmNsZSBjeD0iMjAwIiBjeT0iMTQ1IiByPSIzOCIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwwLjE4KSIvPgogIDxlbGxpcHNlIGN4PSIyMDAiIGN5PSIzMTAiIHJ4PSI5MCIgcnk9IjYwIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMSkiLz4KICA8dGV4dCB4PSI1MCUiIHk9Ijg4JSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iMjgiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC45KSIgbGV0dGVyLXNwYWNpbmc9IjMiIGZvbnQtd2VpZ2h0PSJib2xkIj5aQUNIQVJZPC90ZXh0Pgo8L3N2Zz4=" alt="Priya"><div class="tm-ov"><div class="tmsoc"><a href="#">in</a><a href="#">𝕏</a></div></div></div><h3>Zachary</h3><span>Lead Wedding Planner</span></div>
+      <div class="tm"><div class="tm-iw"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iNDAwIiB2aWV3Qm94PSIwIDAgNDAwIDQwMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMDUxMDFhO3N0b3Atb3BhY2l0eToxIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iNTAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMGExYTJkO3N0b3Atb3BhY2l0eToxIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3R5bGU9InN0b3AtY29sb3I6IzA1MTAxYTtzdG9wLW9wYWNpdHk6MSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9InVybCgjZykiLz4KICA8Y2lyY2xlIGN4PSIyMDAiIGN5PSIxNTUiIHI9IjYwIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMTIpIi8+CiAgPGNpcmNsZSBjeD0iMjAwIiBjeT0iMTQ1IiByPSIzOCIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwwLjE4KSIvPgogIDxlbGxpcHNlIGN4PSIyMDAiIGN5PSIzMTAiIHJ4PSI5MCIgcnk9IjYwIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMSkiLz4KICA8dGV4dCB4PSI1MCUiIHk9Ijg4JSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iMjgiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC45KSIgbGV0dGVyLXNwYWNpbmc9IjMiIGZvbnQtd2VpZ2h0PSJib2xkIj5ZVVNFUEg8L3RleHQ+Cjwvc3ZnPg==" alt="Ethan"><div class="tm-ov"><div class="tmsoc"><a href="#">in</a><a href="#">𝕏</a></div></div></div><h3>Yuseph</h3><span>Corporate Events Director</span></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="fgrid">
+      <div class="fb"><div class="logo" style="cursor:default;">Events Meets <em>World</em></div><p>Crafting unforgettable experiences since 2010. Based in Canterbury, UK.</p><div class="soc"><span class="sl-link">in</span><span class="sl-link">𝕏</span><span class="sl-link">ig</span><span class="sl-link">fb</span></div></div>
+      <div class="fc"><h4>Services</h4><ul><li><a onclick="go('services')">Weddings</a></li><li><a onclick="go('services')">Corporate</a></li><li><a onclick="go('services')">Social</a></li><li><a onclick="go('services')">Galas</a></li></ul></div>
+      <div class="fc"><h4>Company</h4><ul><li><a onclick="go('home')">About</a></li><li><a onclick="go('blog')">Blog</a></li><li><a onclick="go('contact')">Contact</a></li><li><a onclick="go('login')">Login</a></li></ul></div>
+      <div class="fc"><h4>Contact</h4><ul><li><a>📍 14 St Margaret's Street, Canterbury</a></li><li><a>📞 +44 (0)1227 555 019</a></li><li><a>✉ hello@eventmeetsworld.co.uk</a></li></ul></div>
+    </div>
+    <div class="fbot"><p>© 2026 Events Meets World, Canterbury, UK. All rights reserved.</p></div>
+  </footer>
+</div>
+
+<!-- ============================== BLOG ============================== -->
+
+<div class="pg" id="pg-blog">
+  <div class="ph">
+    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNDAwIiBoZWlnaHQ9IjUwMCIgdmlld0JveD0iMCAwIDE0MDAgNTAwIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiMwODA1MTA7c3RvcC1vcGFjaXR5OjEiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSI1MCUiIHN0eWxlPSJzdG9wLWNvbG9yOiMxMjBhMWU7c3RvcC1vcGFjaXR5OjEiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMDgwNTEwO3N0b3Atb3BhY2l0eToxIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGZpbHRlciBpZD0ibiI+PGZlVHVyYnVsZW5jZSB0eXBlPSJmcmFjdGFsTm9pc2UiIGJhc2VGcmVxdWVuY3k9IjAuOSIgbnVtT2N0YXZlcz0iNCIgcmVzdWx0PSJub2lzZSIvPjxmZUNvbG9yTWF0cml4IHR5cGU9InNhdHVyYXRlIiB2YWx1ZXM9IjAiIGluPSJub2lzZSIgcmVzdWx0PSJncmV5Ii8+PGZlQ29tcG9zaXRlIG9wZXJhdG9yPSJpbiIgaW4yPSJTb3VyY2VHcmFwaGljIiByZXN1bHQ9ImNvbXAiLz48ZmVCbGVuZCBpbj0iU291cmNlR3JhcGhpYyIgaW4yPSJjb21wIiBtb2RlPSJtdWx0aXBseSIvPjwvZmlsdGVyPgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iMTQwMCIgaGVpZ2h0PSI1MDAiIGZpbGw9InVybCgjZykiLz4KICA8cmVjdCB3aWR0aD0iMTQwMCIgaGVpZ2h0PSI1MDAiIGZpbGw9InJnYmEoMCwwLDAsMC4xNSkiIGZpbHRlcj0idXJsKCNuKSIvPgogIDx0ZXh0IHg9IjUwJSIgeT0iNDclIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSI4MyIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwwLjE4KSIgZm9udC1zdHlsZT0iaXRhbGljIj7inKY8L3RleHQ+CiAgPHRleHQgeD0iNTAlIiB5PSI2MiUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjM1IiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuNTUpIiBsZXR0ZXItc3BhY2luZz0iMyI+VEhFIEpPVVJOQUw8L3RleHQ+Cjwvc3ZnPg==" alt="Blog">
+    <div class="ph-ov"></div>
+    <div class="ph-c"><div class="bcnav"><span onclick="go('home')">Home</span> / Journal</div><h1>The Events Meets World <em>Journal</em></h1></div>
+  </div>
+  <div class="bfilt">
+    <button class="bfb-btn on" onclick="filtBlog(this,'all')">All Stories</button>
+    <button class="bfb-btn" onclick="filtBlog(this,'weddings')">Weddings</button>
+    <button class="bfb-btn" onclick="filtBlog(this,'corporate')">Corporate</button>
+    <button class="bfb-btn" onclick="filtBlog(this,'trends')">Trends</button>
+    <button class="bfb-btn" onclick="filtBlog(this,'tips')">Planning Tips</button>
+  </div>
+  <div class="bgrid">
+    <div class="bfeat" data-cat="weddings"><div class="bfi"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5MDAiIGhlaWdodD0iNTAwIiB2aWV3Qm94PSIwIDAgOTAwIDUwMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMWEwMDAwO3N0b3Atb3BhY2l0eToxIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iNTAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMmQwMDAwO3N0b3Atb3BhY2l0eToxIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3R5bGU9InN0b3AtY29sb3I6IzFhMDAwMDtzdG9wLW9wYWNpdHk6MSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxmaWx0ZXIgaWQ9Im4iPjxmZVR1cmJ1bGVuY2UgdHlwZT0iZnJhY3RhbE5vaXNlIiBiYXNlRnJlcXVlbmN5PSIwLjkiIG51bU9jdGF2ZXM9IjQiIHJlc3VsdD0ibm9pc2UiLz48ZmVDb2xvck1hdHJpeCB0eXBlPSJzYXR1cmF0ZSIgdmFsdWVzPSIwIiBpbj0ibm9pc2UiIHJlc3VsdD0iZ3JleSIvPjxmZUNvbXBvc2l0ZSBvcGVyYXRvcj0iaW4iIGluMj0iU291cmNlR3JhcGhpYyIgcmVzdWx0PSJjb21wIi8+PGZlQmxlbmQgaW49IlNvdXJjZUdyYXBoaWMiIGluMj0iY29tcCIgbW9kZT0ibXVsdGlwbHkiLz48L2ZpbHRlcj4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjkwMCIgaGVpZ2h0PSI1MDAiIGZpbGw9InVybCgjZykiLz4KICA8cmVjdCB3aWR0aD0iOTAwIiBoZWlnaHQ9IjUwMCIgZmlsbD0icmdiYSgwLDAsMCwwLjE1KSIgZmlsdGVyPSJ1cmwoI24pIi8+CiAgPHRleHQgeD0iNTAlIiB5PSI0NyUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjgzIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMTgpIiBmb250LXN0eWxlPSJpdGFsaWMiPvCfko08L3RleHQ+CiAgPHRleHQgeD0iNTAlIiB5PSI2MiUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjM1IiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuNTUpIiBsZXR0ZXItc3BhY2luZz0iMyI+TUlDUk8gV0VERElORzwvdGV4dD4KPC9zdmc+" alt="Featured"></div><div class="bfb"><span class="btag">✦ Featured · Weddings</span><h2>The Art of the Micro-Wedding: Intimate Luxury for the Modern Couple</h2><p>As couples seek more meaningful celebrations, the micro-wedding has emerged as the ultimate expression of intimate luxury. How we transformed a Kent countryside ceremony for twelve guests into the most talked-about event of the season.</p><div class="bmeta"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MCIgaGVpZ2h0PSI4MCIgdmlld0JveD0iMCAwIDgwIDgwIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiMxYTAwMDA7c3RvcC1vcGFjaXR5OjEiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSI1MCUiIHN0eWxlPSJzdG9wLWNvbG9yOiMyZDAwMDA7c3RvcC1vcGFjaXR5OjEiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMWEwMDAwO3N0b3Atb3BhY2l0eToxIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGZpbHRlciBpZD0ibiI+PGZlVHVyYnVsZW5jZSB0eXBlPSJmcmFjdGFsTm9pc2UiIGJhc2VGcmVxdWVuY3k9IjAuOSIgbnVtT2N0YXZlcz0iNCIgcmVzdWx0PSJub2lzZSIvPjxmZUNvbG9yTWF0cml4IHR5cGU9InNhdHVyYXRlIiB2YWx1ZXM9IjAiIGluPSJub2lzZSIgcmVzdWx0PSJncmV5Ii8+PGZlQ29tcG9zaXRlIG9wZXJhdG9yPSJpbiIgaW4yPSJTb3VyY2VHcmFwaGljIiByZXN1bHQ9ImNvbXAiLz48ZmVCbGVuZCBpbj0iU291cmNlR3JhcGhpYyIgaW4yPSJjb21wIiBtb2RlPSJtdWx0aXBseSIvPjwvZmlsdGVyPgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iODAiIGhlaWdodD0iODAiIGZpbGw9InVybCgjZykiLz4KICA8cmVjdCB3aWR0aD0iODAiIGhlaWdodD0iODAiIGZpbGw9InJnYmEoMCwwLDAsMC4xNSkiIGZpbHRlcj0idXJsKCNuKSIvPgogIDx0ZXh0IHg9IjUwJSIgeT0iNDclIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSIxMyIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwwLjE4KSIgZm9udC1zdHlsZT0iaXRhbGljIj48L3RleHQ+CiAgPHRleHQgeD0iNTAlIiB5PSI2MiUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjUiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC41NSkiIGxldHRlci1zcGFjaW5nPSIzIj48L3RleHQ+Cjwvc3ZnPg==" alt="Author"><div><strong style="font-size:.8rem;">Isabelle Fontaine</strong><br><span>April 14, 2026 · 8 min read</span></div></div><br><button class="btn2" style="margin-top:10px;">Read Article →</button></div></div>
+    <div class="bcard" data-cat="trends"><div class="bci"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgNjAwIDMwMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMWEwMDAwO3N0b3Atb3BhY2l0eToxIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iNTAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMmQwMDAwO3N0b3Atb3BhY2l0eToxIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3R5bGU9InN0b3AtY29sb3I6IzFhMDAwMDtzdG9wLW9wYWNpdHk6MSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxmaWx0ZXIgaWQ9Im4iPjxmZVR1cmJ1bGVuY2UgdHlwZT0iZnJhY3RhbE5vaXNlIiBiYXNlRnJlcXVlbmN5PSIwLjkiIG51bU9jdGF2ZXM9IjQiIHJlc3VsdD0ibm9pc2UiLz48ZmVDb2xvck1hdHJpeCB0eXBlPSJzYXR1cmF0ZSIgdmFsdWVzPSIwIiBpbj0ibm9pc2UiIHJlc3VsdD0iZ3JleSIvPjxmZUNvbXBvc2l0ZSBvcGVyYXRvcj0iaW4iIGluMj0iU291cmNlR3JhcGhpYyIgcmVzdWx0PSJjb21wIi8+PGZlQmxlbmQgaW49IlNvdXJjZUdyYXBoaWMiIGluMj0iY29tcCIgbW9kZT0ibXVsdGlwbHkiLz48L2ZpbHRlcj4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjYwMCIgaGVpZ2h0PSIzMDAiIGZpbGw9InVybCgjZykiLz4KICA8cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjMwMCIgZmlsbD0icmdiYSgwLDAsMCwwLjE1KSIgZmlsdGVyPSJ1cmwoI24pIi8+CiAgPHRleHQgeD0iNTAlIiB5PSI0NyUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjUwIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMTgpIiBmb250LXN0eWxlPSJpdGFsaWMiPuKcpjwvdGV4dD4KICA8dGV4dCB4PSI1MCUiIHk9IjYyJSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iMjEiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC41NSkiIGxldHRlci1zcGFjaW5nPSIzIj5FVkVOVCBUUkVORFM8L3RleHQ+Cjwvc3ZnPg==" alt="Blog"></div><div class="bcb"><span class="btag">Trends · 2026</span><h3>The 7 Event Design Trends Defining 2026</h3><p>From biophilic installations to hyperlocal catering, these movements are reshaping how we celebrate.</p><div class="bmeta"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MCIgaGVpZ2h0PSI4MCIgdmlld0JveD0iMCAwIDgwIDgwIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiMxYTA1MTA7c3RvcC1vcGFjaXR5OjEiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSI1MCUiIHN0eWxlPSJzdG9wLWNvbG9yOiMyZDBhMTg7c3RvcC1vcGFjaXR5OjEiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMWEwNTEwO3N0b3Atb3BhY2l0eToxIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGZpbHRlciBpZD0ibiI+PGZlVHVyYnVsZW5jZSB0eXBlPSJmcmFjdGFsTm9pc2UiIGJhc2VGcmVxdWVuY3k9IjAuOSIgbnVtT2N0YXZlcz0iNCIgcmVzdWx0PSJub2lzZSIvPjxmZUNvbG9yTWF0cml4IHR5cGU9InNhdHVyYXRlIiB2YWx1ZXM9IjAiIGluPSJub2lzZSIgcmVzdWx0PSJncmV5Ii8+PGZlQ29tcG9zaXRlIG9wZXJhdG9yPSJpbiIgaW4yPSJTb3VyY2VHcmFwaGljIiByZXN1bHQ9ImNvbXAiLz48ZmVCbGVuZCBpbj0iU291cmNlR3JhcGhpYyIgaW4yPSJjb21wIiBtb2RlPSJtdWx0aXBseSIvPjwvZmlsdGVyPgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iODAiIGhlaWdodD0iODAiIGZpbGw9InVybCgjZykiLz4KICA8cmVjdCB3aWR0aD0iODAiIGhlaWdodD0iODAiIGZpbGw9InJnYmEoMCwwLDAsMC4xNSkiIGZpbHRlcj0idXJsKCNuKSIvPgogIDx0ZXh0IHg9IjUwJSIgeT0iNDclIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSIxMyIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwwLjE4KSIgZm9udC1zdHlsZT0iaXRhbGljIj48L3RleHQ+CiAgPHRleHQgeD0iNTAlIiB5PSI2MiUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjUiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC41NSkiIGxldHRlci1zcGFjaW5nPSIzIj48L3RleHQ+Cjwvc3ZnPg==" alt="Author"><div>Priya Sharma · Mar 28, 2026</div></div></div></div>
+    <div class="bcard" data-cat="corporate"><div class="bci"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgNjAwIDMwMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMDgwZDE0O3N0b3Atb3BhY2l0eToxIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iNTAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMGYxNTIwO3N0b3Atb3BhY2l0eToxIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3R5bGU9InN0b3AtY29sb3I6IzA4MGQxNDtzdG9wLW9wYWNpdHk6MSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxmaWx0ZXIgaWQ9Im4iPjxmZVR1cmJ1bGVuY2UgdHlwZT0iZnJhY3RhbE5vaXNlIiBiYXNlRnJlcXVlbmN5PSIwLjkiIG51bU9jdGF2ZXM9IjQiIHJlc3VsdD0ibm9pc2UiLz48ZmVDb2xvck1hdHJpeCB0eXBlPSJzYXR1cmF0ZSIgdmFsdWVzPSIwIiBpbj0ibm9pc2UiIHJlc3VsdD0iZ3JleSIvPjxmZUNvbXBvc2l0ZSBvcGVyYXRvcj0iaW4iIGluMj0iU291cmNlR3JhcGhpYyIgcmVzdWx0PSJjb21wIi8+PGZlQmxlbmQgaW49IlNvdXJjZUdyYXBoaWMiIGluMj0iY29tcCIgbW9kZT0ibXVsdGlwbHkiLz48L2ZpbHRlcj4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjYwMCIgaGVpZ2h0PSIzMDAiIGZpbGw9InVybCgjZykiLz4KICA8cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjMwMCIgZmlsbD0icmdiYSgwLDAsMCwwLjE1KSIgZmlsdGVyPSJ1cmwoI24pIi8+CiAgPHRleHQgeD0iNTAlIiB5PSI0NyUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjUwIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMTgpIiBmb250LXN0eWxlPSJpdGFsaWMiPvCfj6I8L3RleHQ+CiAgPHRleHQgeD0iNTAlIiB5PSI2MiUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjIxIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuNTUpIiBsZXR0ZXItc3BhY2luZz0iMyI+R0xPQkFMIFNVTU1JVDwvdGV4dD4KPC9zdmc+" alt="Blog"></div><div class="bcb"><span class="btag">Corporate</span><h3>How We Produced a 1,200-Person Global Summit in 8 Weeks</h3><p>A behind-the-scenes look at the logistics, creative decisions, and last-minute miracles that defined our most ambitious event yet.</p><div class="bmeta"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MCIgaGVpZ2h0PSI4MCIgdmlld0JveD0iMCAwIDgwIDgwIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiMwYTEwMjA7c3RvcC1vcGFjaXR5OjEiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSI1MCUiIHN0eWxlPSJzdG9wLWNvbG9yOiMxMjE4Mjg7c3RvcC1vcGFjaXR5OjEiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMGExMDIwO3N0b3Atb3BhY2l0eToxIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGZpbHRlciBpZD0ibiI+PGZlVHVyYnVsZW5jZSB0eXBlPSJmcmFjdGFsTm9pc2UiIGJhc2VGcmVxdWVuY3k9IjAuOSIgbnVtT2N0YXZlcz0iNCIgcmVzdWx0PSJub2lzZSIvPjxmZUNvbG9yTWF0cml4IHR5cGU9InNhdHVyYXRlIiB2YWx1ZXM9IjAiIGluPSJub2lzZSIgcmVzdWx0PSJncmV5Ii8+PGZlQ29tcG9zaXRlIG9wZXJhdG9yPSJpbiIgaW4yPSJTb3VyY2VHcmFwaGljIiByZXN1bHQ9ImNvbXAiLz48ZmVCbGVuZCBpbj0iU291cmNlR3JhcGhpYyIgaW4yPSJjb21wIiBtb2RlPSJtdWx0aXBseSIvPjwvZmlsdGVyPgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iODAiIGhlaWdodD0iODAiIGZpbGw9InVybCgjZykiLz4KICA8cmVjdCB3aWR0aD0iODAiIGhlaWdodD0iODAiIGZpbGw9InJnYmEoMCwwLDAsMC4xNSkiIGZpbHRlcj0idXJsKCNuKSIvPgogIDx0ZXh0IHg9IjUwJSIgeT0iNDclIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSIxMyIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwwLjE4KSIgZm9udC1zdHlsZT0iaXRhbGljIj48L3RleHQ+CiAgPHRleHQgeD0iNTAlIiB5PSI2MiUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjUiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC41NSkiIGxldHRlci1zcGFjaW5nPSIzIj48L3RleHQ+Cjwvc3ZnPg==" alt="Author"><div>Ethan Laroche · Mar 15, 2026</div></div></div></div>
+    <div class="bcard" data-cat="tips"><div class="bci"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgNjAwIDMwMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMGEwYTEyO3N0b3Atb3BhY2l0eToxIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iNTAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMTIxMDFlO3N0b3Atb3BhY2l0eToxIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3R5bGU9InN0b3AtY29sb3I6IzBhMGExMjtzdG9wLW9wYWNpdHk6MSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxmaWx0ZXIgaWQ9Im4iPjxmZVR1cmJ1bGVuY2UgdHlwZT0iZnJhY3RhbE5vaXNlIiBiYXNlRnJlcXVlbmN5PSIwLjkiIG51bU9jdGF2ZXM9IjQiIHJlc3VsdD0ibm9pc2UiLz48ZmVDb2xvck1hdHJpeCB0eXBlPSJzYXR1cmF0ZSIgdmFsdWVzPSIwIiBpbj0ibm9pc2UiIHJlc3VsdD0iZ3JleSIvPjxmZUNvbXBvc2l0ZSBvcGVyYXRvcj0iaW4iIGluMj0iU291cmNlR3JhcGhpYyIgcmVzdWx0PSJjb21wIi8+PGZlQmxlbmQgaW49IlNvdXJjZUdyYXBoaWMiIGluMj0iY29tcCIgbW9kZT0ibXVsdGlwbHkiLz48L2ZpbHRlcj4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjYwMCIgaGVpZ2h0PSIzMDAiIGZpbGw9InVybCgjZykiLz4KICA8cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjMwMCIgZmlsbD0icmdiYSgwLDAsMCwwLjE1KSIgZmlsdGVyPSJ1cmwoI24pIi8+CiAgPHRleHQgeD0iNTAlIiB5PSI0NyUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjUwIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMTgpIiBmb250LXN0eWxlPSJpdGFsaWMiPuKciDwvdGV4dD4KICA8dGV4dCB4PSI1MCUiIHk9IjYyJSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iMjEiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC41NSkiIGxldHRlci1zcGFjaW5nPSIzIj5ERVNUSU5BVElPTjwvdGV4dD4KPC9zdmc+" alt="Blog"></div><div class="bcb"><span class="btag">Planning Tips</span><h3>The Ultimate Guide to Destination Event Planning</h3><p>Everything you need to know before booking a venue abroad — lessons from our 28 countries of experience.</p><div class="bmeta"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MCIgaGVpZ2h0PSI4MCIgdmlld0JveD0iMCAwIDgwIDgwIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiMwYTEwMjA7c3RvcC1vcGFjaXR5OjEiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSI1MCUiIHN0eWxlPSJzdG9wLWNvbG9yOiMxMjE4Mjg7c3RvcC1vcGFjaXR5OjEiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMGExMDIwO3N0b3Atb3BhY2l0eToxIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGZpbHRlciBpZD0ibiI+PGZlVHVyYnVsZW5jZSB0eXBlPSJmcmFjdGFsTm9pc2UiIGJhc2VGcmVxdWVuY3k9IjAuOSIgbnVtT2N0YXZlcz0iNCIgcmVzdWx0PSJub2lzZSIvPjxmZUNvbG9yTWF0cml4IHR5cGU9InNhdHVyYXRlIiB2YWx1ZXM9IjAiIGluPSJub2lzZSIgcmVzdWx0PSJncmV5Ii8+PGZlQ29tcG9zaXRlIG9wZXJhdG9yPSJpbiIgaW4yPSJTb3VyY2VHcmFwaGljIiByZXN1bHQ9ImNvbXAiLz48ZmVCbGVuZCBpbj0iU291cmNlR3JhcGhpYyIgaW4yPSJjb21wIiBtb2RlPSJtdWx0aXBseSIvPjwvZmlsdGVyPgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iODAiIGhlaWdodD0iODAiIGZpbGw9InVybCgjZykiLz4KICA8cmVjdCB3aWR0aD0iODAiIGhlaWdodD0iODAiIGZpbGw9InJnYmEoMCwwLDAsMC4xNSkiIGZpbHRlcj0idXJsKCNuKSIvPgogIDx0ZXh0IHg9IjUwJSIgeT0iNDclIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSIxMyIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwwLjE4KSIgZm9udC1zdHlsZT0iaXRhbGljIj48L3RleHQ+CiAgPHRleHQgeD0iNTAlIiB5PSI2MiUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjUiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC41NSkiIGxldHRlci1zcGFjaW5nPSIzIj48L3RleHQ+Cjwvc3ZnPg==" alt="Author"><div>Marcus Webb · Feb 20, 2026</div></div></div></div>
+    <div class="bcard" data-cat="weddings"><div class="bci"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgNjAwIDMwMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMmQwMDAwO3N0b3Atb3BhY2l0eToxIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iNTAlIiBzdHlsZT0ic3RvcC1jb2xvcjojM2QwMDAwO3N0b3Atb3BhY2l0eToxIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3R5bGU9InN0b3AtY29sb3I6IzJkMDAwMDtzdG9wLW9wYWNpdHk6MSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxmaWx0ZXIgaWQ9Im4iPjxmZVR1cmJ1bGVuY2UgdHlwZT0iZnJhY3RhbE5vaXNlIiBiYXNlRnJlcXVlbmN5PSIwLjkiIG51bU9jdGF2ZXM9IjQiIHJlc3VsdD0ibm9pc2UiLz48ZmVDb2xvck1hdHJpeCB0eXBlPSJzYXR1cmF0ZSIgdmFsdWVzPSIwIiBpbj0ibm9pc2UiIHJlc3VsdD0iZ3JleSIvPjxmZUNvbXBvc2l0ZSBvcGVyYXRvcj0iaW4iIGluMj0iU291cmNlR3JhcGhpYyIgcmVzdWx0PSJjb21wIi8+PGZlQmxlbmQgaW49IlNvdXJjZUdyYXBoaWMiIGluMj0iY29tcCIgbW9kZT0ibXVsdGlwbHkiLz48L2ZpbHRlcj4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjYwMCIgaGVpZ2h0PSIzMDAiIGZpbGw9InVybCgjZykiLz4KICA8cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjMwMCIgZmlsbD0icmdiYSgwLDAsMCwwLjE1KSIgZmlsdGVyPSJ1cmwoI24pIi8+CiAgPHRleHQgeD0iNTAlIiB5PSI0NyUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjUwIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMTgpIiBmb250LXN0eWxlPSJpdGFsaWMiPvCfjL88L3RleHQ+CiAgPHRleHQgeD0iNTAlIiB5PSI2MiUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjIxIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuNTUpIiBsZXR0ZXItc3BhY2luZz0iMyI+Q09UU1dPTERTPC90ZXh0Pgo8L3N2Zz4=" alt="Blog"></div><div class="bcb"><span class="btag">Weddings</span><h3>Saying "I Do" in the Cotswolds: A Events Meets World Love Story</h3><p>Follow the journey of a couple who entrusted us with their dream countryside ceremony in the heart of England.</p><div class="bmeta"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MCIgaGVpZ2h0PSI4MCIgdmlld0JveD0iMCAwIDgwIDgwIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiMxYTAwMDA7c3RvcC1vcGFjaXR5OjEiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSI1MCUiIHN0eWxlPSJzdG9wLWNvbG9yOiMyZDAwMDA7c3RvcC1vcGFjaXR5OjEiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMWEwMDAwO3N0b3Atb3BhY2l0eToxIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGZpbHRlciBpZD0ibiI+PGZlVHVyYnVsZW5jZSB0eXBlPSJmcmFjdGFsTm9pc2UiIGJhc2VGcmVxdWVuY3k9IjAuOSIgbnVtT2N0YXZlcz0iNCIgcmVzdWx0PSJub2lzZSIvPjxmZUNvbG9yTWF0cml4IHR5cGU9InNhdHVyYXRlIiB2YWx1ZXM9IjAiIGluPSJub2lzZSIgcmVzdWx0PSJncmV5Ii8+PGZlQ29tcG9zaXRlIG9wZXJhdG9yPSJpbiIgaW4yPSJTb3VyY2VHcmFwaGljIiByZXN1bHQ9ImNvbXAiLz48ZmVCbGVuZCBpbj0iU291cmNlR3JhcGhpYyIgaW4yPSJjb21wIiBtb2RlPSJtdWx0aXBseSIvPjwvZmlsdGVyPgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iODAiIGhlaWdodD0iODAiIGZpbGw9InVybCgjZykiLz4KICA8cmVjdCB3aWR0aD0iODAiIGhlaWdodD0iODAiIGZpbGw9InJnYmEoMCwwLDAsMC4xNSkiIGZpbHRlcj0idXJsKCNuKSIvPgogIDx0ZXh0IHg9IjUwJSIgeT0iNDclIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSIxMyIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwwLjE4KSIgZm9udC1zdHlsZT0iaXRhbGljIj48L3RleHQ+CiAgPHRleHQgeD0iNTAlIiB5PSI2MiUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjUiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC41NSkiIGxldHRlci1zcGFjaW5nPSIzIj48L3RleHQ+Cjwvc3ZnPg==" alt="Author"><div>Isabelle Fontaine · Feb 4, 2026</div></div></div></div>
+    <div class="bcard" data-cat="trends"><div class="bci"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgNjAwIDMwMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMDgwOTBhO3N0b3Atb3BhY2l0eToxIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iNTAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMTQxNjBmO3N0b3Atb3BhY2l0eToxIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3R5bGU9InN0b3AtY29sb3I6IzA4MDkwYTtzdG9wLW9wYWNpdHk6MSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxmaWx0ZXIgaWQ9Im4iPjxmZVR1cmJ1bGVuY2UgdHlwZT0iZnJhY3RhbE5vaXNlIiBiYXNlRnJlcXVlbmN5PSIwLjkiIG51bU9jdGF2ZXM9IjQiIHJlc3VsdD0ibm9pc2UiLz48ZmVDb2xvck1hdHJpeCB0eXBlPSJzYXR1cmF0ZSIgdmFsdWVzPSIwIiBpbj0ibm9pc2UiIHJlc3VsdD0iZ3JleSIvPjxmZUNvbXBvc2l0ZSBvcGVyYXRvcj0iaW4iIGluMj0iU291cmNlR3JhcGhpYyIgcmVzdWx0PSJjb21wIi8+PGZlQmxlbmQgaW49IlNvdXJjZUdyYXBoaWMiIGluMj0iY29tcCIgbW9kZT0ibXVsdGlwbHkiLz48L2ZpbHRlcj4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjYwMCIgaGVpZ2h0PSIzMDAiIGZpbGw9InVybCgjZykiLz4KICA8cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjMwMCIgZmlsbD0icmdiYSgwLDAsMCwwLjE1KSIgZmlsdGVyPSJ1cmwoI24pIi8+CiAgPHRleHQgeD0iNTAlIiB5PSI0NyUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjUwIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMTgpIiBmb250LXN0eWxlPSJpdGFsaWMiPuKXhjwvdGV4dD4KICA8dGV4dCB4PSI1MCUiIHk9IjYyJSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iMjEiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC41NSkiIGxldHRlci1zcGFjaW5nPSIzIj5NQVhJTUFMSVNNPC90ZXh0Pgo8L3N2Zz4=" alt="Blog"></div><div class="bcb"><span class="btag">Design</span><h3>The Return of Maximalism: More Is Gloriously More</h3><p>After years of minimalist austerity, event design is embracing opulence — and we are here for every dramatic moment.</p><div class="bmeta"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MCIgaGVpZ2h0PSI4MCIgdmlld0JveD0iMCAwIDgwIDgwIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiMxYTA1MTA7c3RvcC1vcGFjaXR5OjEiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSI1MCUiIHN0eWxlPSJzdG9wLWNvbG9yOiMyZDBhMTg7c3RvcC1vcGFjaXR5OjEiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMWEwNTEwO3N0b3Atb3BhY2l0eToxIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGZpbHRlciBpZD0ibiI+PGZlVHVyYnVsZW5jZSB0eXBlPSJmcmFjdGFsTm9pc2UiIGJhc2VGcmVxdWVuY3k9IjAuOSIgbnVtT2N0YXZlcz0iNCIgcmVzdWx0PSJub2lzZSIvPjxmZUNvbG9yTWF0cml4IHR5cGU9InNhdHVyYXRlIiB2YWx1ZXM9IjAiIGluPSJub2lzZSIgcmVzdWx0PSJncmV5Ii8+PGZlQ29tcG9zaXRlIG9wZXJhdG9yPSJpbiIgaW4yPSJTb3VyY2VHcmFwaGljIiByZXN1bHQ9ImNvbXAiLz48ZmVCbGVuZCBpbj0iU291cmNlR3JhcGhpYyIgaW4yPSJjb21wIiBtb2RlPSJtdWx0aXBseSIvPjwvZmlsdGVyPgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iODAiIGhlaWdodD0iODAiIGZpbGw9InVybCgjZykiLz4KICA8cmVjdCB3aWR0aD0iODAiIGhlaWdodD0iODAiIGZpbGw9InJnYmEoMCwwLDAsMC4xNSkiIGZpbHRlcj0idXJsKCNuKSIvPgogIDx0ZXh0IHg9IjUwJSIgeT0iNDclIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSIxMyIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwwLjE4KSIgZm9udC1zdHlsZT0iaXRhbGljIj48L3RleHQ+CiAgPHRleHQgeD0iNTAlIiB5PSI2MiUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjUiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC41NSkiIGxldHRlci1zcGFjaW5nPSIzIj48L3RleHQ+Cjwvc3ZnPg==" alt="Author"><div>Priya Sharma · Jan 18, 2026</div></div></div></div>
+    <div class="bcard" data-cat="tips"><div class="bci"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgNjAwIDMwMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMDgwNTEwO3N0b3Atb3BhY2l0eToxIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iNTAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMTIwYTFlO3N0b3Atb3BhY2l0eToxIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3R5bGU9InN0b3AtY29sb3I6IzA4MDUxMDtzdG9wLW9wYWNpdHk6MSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxmaWx0ZXIgaWQ9Im4iPjxmZVR1cmJ1bGVuY2UgdHlwZT0iZnJhY3RhbE5vaXNlIiBiYXNlRnJlcXVlbmN5PSIwLjkiIG51bU9jdGF2ZXM9IjQiIHJlc3VsdD0ibm9pc2UiLz48ZmVDb2xvck1hdHJpeCB0eXBlPSJzYXR1cmF0ZSIgdmFsdWVzPSIwIiBpbj0ibm9pc2UiIHJlc3VsdD0iZ3JleSIvPjxmZUNvbXBvc2l0ZSBvcGVyYXRvcj0iaW4iIGluMj0iU291cmNlR3JhcGhpYyIgcmVzdWx0PSJjb21wIi8+PGZlQmxlbmQgaW49IlNvdXJjZUdyYXBoaWMiIGluMj0iY29tcCIgbW9kZT0ibXVsdGlwbHkiLz48L2ZpbHRlcj4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjYwMCIgaGVpZ2h0PSIzMDAiIGZpbGw9InVybCgjZykiLz4KICA8cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjMwMCIgZmlsbD0icmdiYSgwLDAsMCwwLjE1KSIgZmlsdGVyPSJ1cmwoI24pIi8+CiAgPHRleHQgeD0iNTAlIiB5PSI0NyUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjUwIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMTgpIiBmb250LXN0eWxlPSJpdGFsaWMiPvCfk4s8L3RleHQ+CiAgPHRleHQgeD0iNTAlIiB5PSI2MiUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjIxIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuNTUpIiBsZXR0ZXItc3BhY2luZz0iMyI+UExBTk5JTkcgVElQUzwvdGV4dD4KPC9zdmc+" alt="Blog"></div><div class="bcb"><span class="btag">Planning Tips</span><h3>5 Questions to Ask Every Vendor Before Signing</h3><p>Hard-won wisdom from 850+ events: the non-negotiable questions that separate great vendors from costly mistakes.</p><div class="bmeta"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MCIgaGVpZ2h0PSI4MCIgdmlld0JveD0iMCAwIDgwIDgwIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiMwYTEwMjA7c3RvcC1vcGFjaXR5OjEiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSI1MCUiIHN0eWxlPSJzdG9wLWNvbG9yOiMxMjE4Mjg7c3RvcC1vcGFjaXR5OjEiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMGExMDIwO3N0b3Atb3BhY2l0eToxIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGZpbHRlciBpZD0ibiI+PGZlVHVyYnVsZW5jZSB0eXBlPSJmcmFjdGFsTm9pc2UiIGJhc2VGcmVxdWVuY3k9IjAuOSIgbnVtT2N0YXZlcz0iNCIgcmVzdWx0PSJub2lzZSIvPjxmZUNvbG9yTWF0cml4IHR5cGU9InNhdHVyYXRlIiB2YWx1ZXM9IjAiIGluPSJub2lzZSIgcmVzdWx0PSJncmV5Ii8+PGZlQ29tcG9zaXRlIG9wZXJhdG9yPSJpbiIgaW4yPSJTb3VyY2VHcmFwaGljIiByZXN1bHQ9ImNvbXAiLz48ZmVCbGVuZCBpbj0iU291cmNlR3JhcGhpYyIgaW4yPSJjb21wIiBtb2RlPSJtdWx0aXBseSIvPjwvZmlsdGVyPgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iODAiIGhlaWdodD0iODAiIGZpbGw9InVybCgjZykiLz4KICA8cmVjdCB3aWR0aD0iODAiIGhlaWdodD0iODAiIGZpbGw9InJnYmEoMCwwLDAsMC4xNSkiIGZpbHRlcj0idXJsKCNuKSIvPgogIDx0ZXh0IHg9IjUwJSIgeT0iNDclIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSIxMyIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwwLjE4KSIgZm9udC1zdHlsZT0iaXRhbGljIj48L3RleHQ+CiAgPHRleHQgeD0iNTAlIiB5PSI2MiUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjUiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC41NSkiIGxldHRlci1zcGFjaW5nPSIzIj48L3RleHQ+Cjwvc3ZnPg==" alt="Author"><div>Marcus Webb · Jan 5, 2026</div></div></div></div>
+    <div class="bcard" data-cat="corporate"><div class="bci"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgNjAwIDMwMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMDUwODEwO3N0b3Atb3BhY2l0eToxIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iNTAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMGExMDIwO3N0b3Atb3BhY2l0eToxIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3R5bGU9InN0b3AtY29sb3I6IzA1MDgxMDtzdG9wLW9wYWNpdHk6MSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxmaWx0ZXIgaWQ9Im4iPjxmZVR1cmJ1bGVuY2UgdHlwZT0iZnJhY3RhbE5vaXNlIiBiYXNlRnJlcXVlbmN5PSIwLjkiIG51bU9jdGF2ZXM9IjQiIHJlc3VsdD0ibm9pc2UiLz48ZmVDb2xvck1hdHJpeCB0eXBlPSJzYXR1cmF0ZSIgdmFsdWVzPSIwIiBpbj0ibm9pc2UiIHJlc3VsdD0iZ3JleSIvPjxmZUNvbXBvc2l0ZSBvcGVyYXRvcj0iaW4iIGluMj0iU291cmNlR3JhcGhpYyIgcmVzdWx0PSJjb21wIi8+PGZlQmxlbmQgaW49IlNvdXJjZUdyYXBoaWMiIGluMj0iY29tcCIgbW9kZT0ibXVsdGlwbHkiLz48L2ZpbHRlcj4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjYwMCIgaGVpZ2h0PSIzMDAiIGZpbGw9InVybCgjZykiLz4KICA8cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjMwMCIgZmlsbD0icmdiYSgwLDAsMCwwLjE1KSIgZmlsdGVyPSJ1cmwoI24pIi8+CiAgPHRleHQgeD0iNTAlIiB5PSI0NyUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjUwIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMTgpIiBmb250LXN0eWxlPSJpdGFsaWMiPvCfjq88L3RleHQ+CiAgPHRleHQgeD0iNTAlIiB5PSI2MiUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjIxIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuNTUpIiBsZXR0ZXItc3BhY2luZz0iMyI+QlJBTkQgRVZFTlRTPC90ZXh0Pgo8L3N2Zz4=" alt="Blog"></div><div class="bcb"><span class="btag">Corporate</span><h3>Why Your Company Party Is a Brand Statement</h3><p>The annual party is more than a perk — it's a cultural signal. Here's how to make yours speak volumes.</p><div class="bmeta"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MCIgaGVpZ2h0PSI4MCIgdmlld0JveD0iMCAwIDgwIDgwIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiMwYTEwMjA7c3RvcC1vcGFjaXR5OjEiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSI1MCUiIHN0eWxlPSJzdG9wLWNvbG9yOiMxMjE4Mjg7c3RvcC1vcGFjaXR5OjEiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMGExMDIwO3N0b3Atb3BhY2l0eToxIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGZpbHRlciBpZD0ibiI+PGZlVHVyYnVsZW5jZSB0eXBlPSJmcmFjdGFsTm9pc2UiIGJhc2VGcmVxdWVuY3k9IjAuOSIgbnVtT2N0YXZlcz0iNCIgcmVzdWx0PSJub2lzZSIvPjxmZUNvbG9yTWF0cml4IHR5cGU9InNhdHVyYXRlIiB2YWx1ZXM9IjAiIGluPSJub2lzZSIgcmVzdWx0PSJncmV5Ii8+PGZlQ29tcG9zaXRlIG9wZXJhdG9yPSJpbiIgaW4yPSJTb3VyY2VHcmFwaGljIiByZXN1bHQ9ImNvbXAiLz48ZmVCbGVuZCBpbj0iU291cmNlR3JhcGhpYyIgaW4yPSJjb21wIiBtb2RlPSJtdWx0aXBseSIvPjwvZmlsdGVyPgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iODAiIGhlaWdodD0iODAiIGZpbGw9InVybCgjZykiLz4KICA8cmVjdCB3aWR0aD0iODAiIGhlaWdodD0iODAiIGZpbGw9InJnYmEoMCwwLDAsMC4xNSkiIGZpbHRlcj0idXJsKCNuKSIvPgogIDx0ZXh0IHg9IjUwJSIgeT0iNDclIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSIxMyIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwwLjE4KSIgZm9udC1zdHlsZT0iaXRhbGljIj48L3RleHQ+CiAgPHRleHQgeD0iNTAlIiB5PSI2MiUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjUiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC41NSkiIGxldHRlci1zcGFjaW5nPSIzIj48L3RleHQ+Cjwvc3ZnPg==" alt="Author"><div>Ethan Laroche · Dec 10, 2025</div></div></div></div>
+  </div>
+  <div class="cta" style="padding:80px 60px;">
+    <div class="stag" style="justify-content:center;">Stay Inspired</div>
+    <h2>Get the Events Meets World <em style="font-style:italic;color:var(--gold-l);">Journal</em> Delivered</h2>
+    <p>Inspiration, trends, and behind-the-scenes stories — delivered monthly to your inbox.</p>
+    <div style="max-width:400px;margin:0 auto;position:relative;"><div class="nl-form" style="flex-direction:column;gap:10px;"><input type="email" placeholder="Your email address" style="border:1px solid rgba(204,0,0,.3);"><button style="padding:13px;">Subscribe to the Journal</button></div></div>
+  </div>
+  <footer>
+    <div class="fgrid">
+      <div class="fb"><div class="logo" style="cursor:default;">Events Meets <em>World</em></div><p>Crafting unforgettable experiences since 2010. Based in Canterbury, UK.</p><div class="soc"><span class="sl-link">in</span><span class="sl-link">𝕏</span><span class="sl-link">ig</span><span class="sl-link">fb</span></div></div>
+      <div class="fc"><h4>Services</h4><ul><li><a onclick="go('services')">Weddings</a></li><li><a onclick="go('services')">Corporate</a></li><li><a onclick="go('services')">Social</a></li></ul></div>
+      <div class="fc"><h4>Company</h4><ul><li><a onclick="go('home')">About</a></li><li><a onclick="go('blog')">Blog</a></li><li><a onclick="go('contact')">Contact</a></li></ul></div>
+      <div class="fc"><h4>Contact</h4><ul><li><a>📍 14 St Margaret's Street, Canterbury</a></li><li><a>📞 +44 (0)1227 555 019</a></li></ul></div>
+    </div>
+    <div class="fbot"><p>© 2026 Events Meets World, Canterbury, UK. All rights reserved.</p></div>
+  </footer>
+</div>
+
+<!-- ============================== CONTACT ============================== -->
+
+<div class="pg" id="pg-contact">
+  <div class="ph">
+    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNDAwIiBoZWlnaHQ9IjUwMCIgdmlld0JveD0iMCAwIDE0MDAgNTAwIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiMwYTBhMTI7c3RvcC1vcGFjaXR5OjEiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSI1MCUiIHN0eWxlPSJzdG9wLWNvbG9yOiMxMjEwMWU7c3RvcC1vcGFjaXR5OjEiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMGEwYTEyO3N0b3Atb3BhY2l0eToxIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGZpbHRlciBpZD0ibiI+PGZlVHVyYnVsZW5jZSB0eXBlPSJmcmFjdGFsTm9pc2UiIGJhc2VGcmVxdWVuY3k9IjAuOSIgbnVtT2N0YXZlcz0iNCIgcmVzdWx0PSJub2lzZSIvPjxmZUNvbG9yTWF0cml4IHR5cGU9InNhdHVyYXRlIiB2YWx1ZXM9IjAiIGluPSJub2lzZSIgcmVzdWx0PSJncmV5Ii8+PGZlQ29tcG9zaXRlIG9wZXJhdG9yPSJpbiIgaW4yPSJTb3VyY2VHcmFwaGljIiByZXN1bHQ9ImNvbXAiLz48ZmVCbGVuZCBpbj0iU291cmNlR3JhcGhpYyIgaW4yPSJjb21wIiBtb2RlPSJtdWx0aXBseSIvPjwvZmlsdGVyPgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iMTQwMCIgaGVpZ2h0PSI1MDAiIGZpbGw9InVybCgjZykiLz4KICA8cmVjdCB3aWR0aD0iMTQwMCIgaGVpZ2h0PSI1MDAiIGZpbGw9InJnYmEoMCwwLDAsMC4xNSkiIGZpbHRlcj0idXJsKCNuKSIvPgogIDx0ZXh0IHg9IjUwJSIgeT0iNDclIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSI4MyIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwwLjE4KSIgZm9udC1zdHlsZT0iaXRhbGljIj7inIk8L3RleHQ+CiAgPHRleHQgeD0iNTAlIiB5PSI2MiUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjM1IiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuNTUpIiBsZXR0ZXItc3BhY2luZz0iMyI+TEVUJ1MgQ1JFQVRFPC90ZXh0Pgo8L3N2Zz4=" alt="Contact">
+    <div class="ph-ov"></div>
+    <div class="ph-c"><div class="bcnav"><span onclick="go('home')">Home</span> / Contact</div><h1>Let's Create<br><em>Together</em></h1></div>
+  </div>
+  <div class="clayout">
+    <div class="cinfo">
+      <div class="stag">Reach Us</div>
+      <h2>Begin Your <em style="font-style:italic;color:var(--gold-l);">Journey</em></h2>
+      <p>We'd love to hear about your event. Reach out and one of our dedicated planners will respond within 24 hours.</p>
+      <div class="citm"><div class="cion">📍</div><div><strong>Visit Our Studio</strong><span>14 St Margaret's Street<br>Canterbury, CT1 2TH, UK</span></div></div>
+      <div class="citm"><div class="cion">📞</div><div><strong>Call Us</strong><span>+44 (0)1227 555 019<br>Mon–Fri, 9am–6pm GMT</span></div></div>
+      <div class="citm"><div class="cion">✉</div><div><strong>Email</strong><span>hello@eventmeetsworld.co.uk<br>Response within 24 hours</span></div></div>
+      <div class="citm"><div class="cion">🌐</div><div><strong>Regional Offices</strong><span>London · Edinburgh · Dublin<br>Available upon request</span></div></div>
+      <div style="margin-top:36px;padding-top:28px;border-top:1px solid rgba(204,0,0,.1);"><p style="font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:14px;">Follow Our Journey</p><div class="soc"><span class="sl-link">in</span><span class="sl-link">𝕏</span><span class="sl-link">ig</span><span class="sl-link">fb</span></div></div>
+    </div>
+    <div class="cform">
+      <div class="stag">Event Inquiry</div>
+      <h2>Tell Us About Your <em style="font-style:italic;color:var(--gold-l);">Event</em></h2>
+      <p>Fill in the details below and we'll craft a tailored proposal for you.</p>
+      <div id="cfel">
+        <div class="frow"><div class="fg"><label>First Name</label><input type="text" placeholder="Isabelle"></div><div class="fg"><label>Last Name</label><input type="text" placeholder="Fontaine"></div></div>
+        <div class="frow"><div class="fg"><label>Email Address</label><input type="email" placeholder="your@email.com"></div><div class="fg"><label>Phone Number</label><input type="tel" placeholder="+44 7700 000000"></div></div>
+        <div class="fg"><label>Event Type</label><select><option>Select event type...</option><option>Wedding &amp; Ceremony</option><option>Corporate Conference</option><option>Product Launch</option><option>Gala &amp; Charity</option><option>Social Celebration</option><option>Destination Event</option><option>Other</option></select></div>
+        <div class="frow"><div class="fg"><label>Estimated Date</label><input type="date"></div><div class="fg"><label>Expected Guest Count</label><select><option>Select range...</option><option>Under 50</option><option>50–150</option><option>150–300</option><option>300–500</option><option>500+</option></select></div></div>
+        <div class="fg"><label>Budget Range</label><select><option>Select budget...</option><option>£5,000 – £15,000</option><option>£15,000 – £30,000</option><option>£30,000 – £75,000</option><option>£75,000 – £150,000</option><option>£150,000+</option></select></div>
+        <div class="fg"><label>Tell Us About Your Vision</label><textarea placeholder="Share your dreams, themes, must-haves, and any inspiration..."></textarea></div>
+        <button class="btn1" onclick="submitForm()" style="width:100%;padding:17px;font-size:.78rem;letter-spacing:.2em;">Send Inquiry →</button>
+      </div>
+      <div class="fsuc" id="fsuc"><div style="color:var(--gold);font-size:2rem;margin-bottom:14px;">✦</div><h3 style="font-family:'Cormorant Garamond',serif;font-size:1.75rem;font-weight:300;margin-bottom:7px;">Thank You, <em>Beautifully</em></h3><p style="font-size:.88rem;color:rgba(40,25,10,.68);line-height:1.7;">Your inquiry has been received. A Events Meets World planner will be in touch within 24 hours.</p></div>
+    </div>
+  </div>
+  <div class="mapsec">
+    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNDAwIiBoZWlnaHQ9IjM1MCIgdmlld0JveD0iMCAwIDE0MDAgMzUwIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiMwYTBkMTQ7c3RvcC1vcGFjaXR5OjEiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSI1MCUiIHN0eWxlPSJzdG9wLWNvbG9yOiMxMjE1MWU7c3RvcC1vcGFjaXR5OjEiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMGEwZDE0O3N0b3Atb3BhY2l0eToxIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGZpbHRlciBpZD0ibiI+PGZlVHVyYnVsZW5jZSB0eXBlPSJmcmFjdGFsTm9pc2UiIGJhc2VGcmVxdWVuY3k9IjAuOSIgbnVtT2N0YXZlcz0iNCIgcmVzdWx0PSJub2lzZSIvPjxmZUNvbG9yTWF0cml4IHR5cGU9InNhdHVyYXRlIiB2YWx1ZXM9IjAiIGluPSJub2lzZSIgcmVzdWx0PSJncmV5Ii8+PGZlQ29tcG9zaXRlIG9wZXJhdG9yPSJpbiIgaW4yPSJTb3VyY2VHcmFwaGljIiByZXN1bHQ9ImNvbXAiLz48ZmVCbGVuZCBpbj0iU291cmNlR3JhcGhpYyIgaW4yPSJjb21wIiBtb2RlPSJtdWx0aXBseSIvPjwvZmlsdGVyPgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iMTQwMCIgaGVpZ2h0PSIzNTAiIGZpbGw9InVybCgjZykiLz4KICA8cmVjdCB3aWR0aD0iMTQwMCIgaGVpZ2h0PSIzNTAiIGZpbGw9InJnYmEoMCwwLDAsMC4xNSkiIGZpbHRlcj0idXJsKCNuKSIvPgogIDx0ZXh0IHg9IjUwJSIgeT0iNDclIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSI1OCIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwwLjE4KSIgZm9udC1zdHlsZT0iaXRhbGljIj7wn5ONPC90ZXh0PgogIDx0ZXh0IHg9IjUwJSIgeT0iNjIlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSIyNSIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwwLjU1KSIgbGV0dGVyLXNwYWNpbmc9IjMiPkNBTlRFUkJVUlksIFVLPC90ZXh0Pgo8L3N2Zz4=" alt="Canterbury map">
+    <div class="mapsec-ov"><div class="mappin"><div class="mpdot"></div><span>Events Meets World · Canterbury, UK</span></div></div>
+  </div>
+  <section class="bc">
+    <div class="stag">Common Questions</div>
+    <h2 class="sh">Frequently <em>Asked</em></h2>
+    <div class="faq-g">
+      <div class="fi" onclick="togFaq(this)"><div class="fiq">How far in advance should I book?<span class="fit">+</span></div><div class="fia">We recommend booking 9–18 months in advance for weddings and 3–6 months for corporate events. For peak dates in Kent and Canterbury, earlier is always better. We do take last-minute bookings when capacity allows.</div></div>
+      <div class="fi" onclick="togFaq(this)"><div class="fiq">Do you work internationally?<span class="fit">+</span></div><div class="fia">Absolutely. From our Canterbury base we have produced events in 28 countries across Europe, Asia, and the Middle East. Our destination specialists handle all logistics, legalities, and local vendor relationships on your behalf.</div></div>
+      <div class="fi" onclick="togFaq(this)"><div class="fiq">What is your minimum budget?<span class="fit">+</span></div><div class="fia">Our Essentials package starts at £3,800 for day-of coordination. Full planning services typically begin at £9,500. We're happy to discuss your budget openly — we never want cost to be a barrier to great work.</div></div>
+      <div class="fi" onclick="togFaq(this)"><div class="fiq">Can I use my own vendors?<span class="fit">+</span></div><div class="fia">Yes! We work collaboratively with vendors you've chosen. We can also introduce you to our exclusive UK and European partner network, which includes some of the most sought-after caterers, photographers, and florists available.</div></div>
+      <div class="fi" onclick="togFaq(this)"><div class="fiq">What's included in day-of coordination?<span class="fit">+</span></div><div class="fia">Our day-of team manages vendor arrivals, timeline execution, guest flow, and every problem behind the scenes — so you and your loved ones can be fully present and enjoy every single moment.</div></div>
+      <div class="fi" onclick="togFaq(this)"><div class="fiq">Do you offer virtual event services?<span class="fit">+</span></div><div class="fia">Yes. We offer hybrid and fully virtual event production including live streaming, interactive platform management, virtual networking, and digital experience design for global audiences.</div></div>
+    </div>
+  </section>
+  <footer>
+    <div class="fgrid">
+      <div class="fb"><div class="logo" style="cursor:default;">Events Meets <em>World</em></div><p>Crafting unforgettable experiences since 2010. Based in Canterbury, UK.</p><div class="soc"><span class="sl-link">in</span><span class="sl-link">𝕏</span><span class="sl-link">ig</span><span class="sl-link">fb</span></div></div>
+      <div class="fc"><h4>Services</h4><ul><li><a onclick="go('services')">Weddings</a></li><li><a onclick="go('services')">Corporate</a></li><li><a onclick="go('services')">Social</a></li></ul></div>
+      <div class="fc"><h4>Company</h4><ul><li><a onclick="go('home')">About</a></li><li><a onclick="go('blog')">Blog</a></li><li><a onclick="go('login')">Login</a></li></ul></div>
+      <div class="fc"><h4>Contact</h4><ul><li><a>📍 14 St Margaret's Street, Canterbury</a></li><li><a>📞 +44 (0)1227 555 019</a></li><li><a>✉ hello@eventmeetsworld.co.uk</a></li></ul></div>
+    </div>
+    <div class="fbot"><p>© 2026 Events Meets World, Canterbury, UK. All rights reserved.</p></div>
+  </footer>
+</div>
+
+<!-- ============================== LOGIN ============================== -->
+
+<div class="pg" id="pg-login">
+  <div class="login-wrap">
+    <div class="login-left">
+      <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAwIiBoZWlnaHQ9IjEwMDAiIHZpZXdCb3g9IjAgMCAxMjAwIDEwMDAiPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIxMDAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3R5bGU9InN0b3AtY29sb3I6IzFhMDAwMDtzdG9wLW9wYWNpdHk6MSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjUwJSIgc3R5bGU9InN0b3AtY29sb3I6IzJkMDAwMDtzdG9wLW9wYWNpdHk6MSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiMwZDA4MDU7c3RvcC1vcGFjaXR5OjEiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8ZmlsdGVyIGlkPSJuIj48ZmVUdXJidWxlbmNlIHR5cGU9ImZyYWN0YWxOb2lzZSIgYmFzZUZyZXF1ZW5jeT0iMC45IiBudW1PY3RhdmVzPSI0IiByZXN1bHQ9Im5vaXNlIi8+PGZlQ29sb3JNYXRyaXggdHlwZT0ic2F0dXJhdGUiIHZhbHVlcz0iMCIgaW49Im5vaXNlIiByZXN1bHQ9ImdyZXkiLz48ZmVDb21wb3NpdGUgb3BlcmF0b3I9ImluIiBpbjI9IlNvdXJjZUdyYXBoaWMiIHJlc3VsdD0iY29tcCIvPjxmZUJsZW5kIGluPSJTb3VyY2VHcmFwaGljIiBpbjI9ImNvbXAiIG1vZGU9Im11bHRpcGx5Ii8+PC9maWx0ZXI+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSIxMjAwIiBoZWlnaHQ9IjEwMDAiIGZpbGw9InVybCgjZykiLz4KICA8cmVjdCB3aWR0aD0iMTIwMCIgaGVpZ2h0PSIxMDAwIiBmaWxsPSJyZ2JhKDAsMCwwLDAuMTUpIiBmaWx0ZXI9InVybCgjbikiLz4KICA8dGV4dCB4PSI1MCUiIHk9IjQ3JSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iMTY2IiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMTgpIiBmb250LXN0eWxlPSJpdGFsaWMiPuKcpjwvdGV4dD4KICA8dGV4dCB4PSI1MCUiIHk9IjYyJSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iNzEiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC41NSkiIGxldHRlci1zcGFjaW5nPSIzIj5FVkVOVFMgTUVFVFMgV09STEQ8L3RleHQ+Cjwvc3ZnPg==" alt="Events Meets World">
+      <div class="login-left-ov">
+        <div class="logo" onclick="go('home')">Events Meets <em>World</em></div>
+        <h2>Your Events,<br><em style="font-style:italic;color:var(--gold-l);">Your Space</em></h2>
+        <p>Access your personalised Events Meets World client portal — track your event timeline, communicate with your planner, and review proposals all in one beautiful space.</p>
+        <div class="divl"></div>
+        <div class="login-trust">
+          <div class="login-trust-item"><span class="ti">✦</span><span>Real-time event timeline &amp; updates</span></div>
+          <div class="login-trust-item"><span class="ti">✦</span><span>Secure document &amp; contract storage</span></div>
+          <div class="login-trust-item"><span class="ti">✦</span><span>Direct messaging with your planner</span></div>
+          <div class="login-trust-item"><span class="ti">✦</span><span>Vendor approvals &amp; mood board reviews</span></div>
+          <div class="login-trust-item"><span class="ti">✦</span><span>Budget tracker &amp; payment schedule</span></div>
+        </div>
+        <div style="margin-top:28px;padding-top:20px;border-top:1px solid rgba(204,0,0,.2);"><p style="font-size:.72rem;color:rgba(249,244,237,.5);line-height:1.8;">📍 14 St Margaret's Street, Canterbury, CT1 2TH, UK<br>📞 +44 (0)1227 555 019 · ✉ hello@eventmeetsworld.co.uk</p></div>
+      </div>
+    </div>
+    <div class="login-right">
+      <div class="login-box">
+        <h3>Welcome Back</h3>
+        <span class="sub">Sign in to your Events Meets World client portal</span>
+        <div class="tabs">
+          <button class="tab on" onclick="switchTab('ltab',this)">Sign In</button>
+          <button class="tab" onclick="switchTab('rtab',this)">Create Account</button>
+        </div>
+
+```
+    <!-- SIGN IN TAB -->
+    <div class="tab-panel on" id="ltab">
+      <div class="fg"><label>Email Address</label><input type="email" id="li-em" placeholder="your@email.com"></div>
+      <div class="fg"><label>Password</label><div class="pw-wrap"><input type="password" id="li-pw" placeholder="Your password"><span class="pw-eye" onclick="togPw('li-pw',this)">👁</span></div></div>
+      <span class="forgot">Forgot your password?</span>
+      <div class="lerr" id="lerr"></div>
+      <div class="chk"><input type="checkbox" id="rem"><label for="rem">Keep me signed in for 30 days</label></div>
+      <button class="btn1" style="width:100%;padding:15px;" onclick="doLogin()">Sign In →</button>
+      <div class="or-div"><span>or continue with</span></div>
+      <div class="slog"><button class="slog-btn">🔵 Google</button><button class="slog-btn">🔷 Microsoft</button></div>
+      <!-- LOGIN SUCCESS -->
+      <div class="lsuc" id="lsuc">
+        <div style="font-size:2.8rem;">✦</div>
+        <h4>Welcome back!</h4>
+        <p>You're signed in. Redirecting to your dashboard...</p>
+        <div class="prog-wrap"><div class="prog-bar" id="prog"></div></div>
+      </div>
+    </div>
+
+    <!-- REGISTER TAB -->
+    <div class="tab-panel" id="rtab">
+      <div class="frow"><div class="fg"><label>First Name</label><input type="text" placeholder="Isabelle"></div><div class="fg"><label>Last Name</label><input type="text" placeholder="Fontaine"></div></div>
+      <div class="fg"><label>Email Address</label><input type="email" placeholder="your@email.com"></div>
+      <div class="fg"><label>Phone Number</label><input type="tel" placeholder="+44 7700 000000"></div>
+      <div class="fg"><label>Password</label><div class="pw-wrap"><input type="password" id="reg-pw" placeholder="Create a strong password" oninput="checkStr(this)"><span class="pw-eye" onclick="togPw('reg-pw',this)">👁</span></div><div class="str"><div class="str-bar" id="str-bar"></div></div></div>
+      <div class="fg"><label>Confirm Password</label><div class="pw-wrap"><input type="password" placeholder="Repeat password"><span class="pw-eye" onclick="togPwSib(this)">👁</span></div></div>
+      <div class="fg"><label>Event Type (Optional)</label><select><option>Select your event...</option><option>Wedding</option><option>Corporate Event</option><option>Social Celebration</option><option>Gala / Charity</option><option>Destination Event</option><option>Other</option></select></div>
+      <div class="chk"><input type="checkbox" id="tos"><label for="tos">I agree to the <a>Terms of Service</a> &amp; <a>Privacy Policy</a></label></div>
+      <div class="chk"><input type="checkbox"><label>Subscribe to the Events Meets World Journal for inspiration &amp; tips</label></div>
+      <button class="btn1" id="reg-btn" style="width:100%;padding:15px;" onclick="doRegister(this)">Create My Account →</button>
+      <div class="or-div"><span>or sign up with</span></div>
+      <div class="slog"><button class="slog-btn">🔵 Google</button><button class="slog-btn">🔷 Microsoft</button></div>
+    </div>
+
+    <div class="login-footer">Not a client yet? <a onclick="go('contact')">Plan an event with us</a> first.</div>
+  </div>
+</div>
+```
+
+  </div>
+</div>
+
+<script>
+// CURSOR
+const cur=document.getElementById('cur'),curR=document.getElementById('curR');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+(function anim(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;curR.style.left=rx+'px';curR.style.top=ry+'px';requestAnimationFrame(anim);})();
+document.querySelectorAll('a,button,.sc-card,.bcard,.gi,.tm').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.width='18px';cur.style.height='18px';curR.style.width='46px';curR.style.height='46px';});
+  el.addEventListener('mouseleave',()=>{cur.style.width='10px';cur.style.height='10px';curR.style.width='34px';curR.style.height='34px';});
+});
+// NAV
+window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('sc',scrollY>40));
+// MOBILE
+function mobToggle(){document.getElementById('hb').classList.toggle('op');document.getElementById('mob').classList.toggle('op');}
+// PAGE NAV
+let cpg='home';
+function go(pg){
+  if(pg===cpg){window.scrollTo({top:0,behavior:'smooth'});return;}
+  const pt=document.getElementById('pt');pt.classList.add('on');
+  setTimeout(()=>{
+    document.querySelectorAll('.pg').forEach(p=>p.classList.remove('act'));
+    document.getElementById('pg-'+pg).classList.add('act');
+    document.querySelectorAll('.nl a[data-p]').forEach(a=>a.classList.toggle('act',a.dataset.p===pg));
+    cpg=pg;window.scrollTo({top:0,behavior:'instant'});
+    pt.classList.remove('on');setTimeout(initAnim,80);
+  },280);
+}
+// ANIMATIONS
+function initAnim(){
+  const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.style.opacity='1';e.target.style.transform='translateY(0)';}}),{threshold:.08});
+  document.querySelectorAll('.sc-card,.tc,.bcard,.tm,.pc,.ps,.stat,.gi').forEach(el=>{
+    if(el.style.opacity==='1')return;
+    el.style.opacity='0';el.style.transform='translateY(26px)';el.style.transition='opacity .55s ease,transform .55s ease';obs.observe(el);
+  });
+}
+initAnim();
+// FAQ
+function togFaq(el){const was=el.classList.contains('op');document.querySelectorAll('.fi').forEach(f=>f.classList.remove('op'));if(!was)el.classList.add('op');}
+// BLOG FILTER
+function filtBlog(btn,cat){
+  document.querySelectorAll('.bfb-btn').forEach(b=>b.classList.remove('on'));btn.classList.add('on');
+  document.querySelectorAll('[data-cat]').forEach(c=>c.style.display=(cat==='all'||c.dataset.cat===cat)?'':'none');
+}
+// CONTACT FORM
+function submitForm(){document.getElementById('cfel').style.display='none';document.getElementById('fsuc').classList.add('shs');}
+// LOGIN TABS
+function switchTab(id,btn){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('on'));
+  document.getElementById(id).classList.add('on');btn.classList.add('on');
+}
+// PW TOGGLE
+function togPw(id,eye){const i=document.getElementById(id);i.type=i.type==='password'?'text':'password';eye.textContent=i.type==='password'?'👁':'🙈';}
+function togPwSib(eye){const i=eye.previousElementSibling;i.type=i.type==='password'?'text':'password';eye.textContent=i.type==='password'?'👁':'🙈';}
+// STRENGTH
+function checkStr(inp){
+  const v=inp.value,bar=document.getElementById('str-bar');
+  let s=0;if(v.length>=8)s++;if(/[A-Z]/.test(v))s++;if(/[0-9]/.test(v))s++;if(/[^A-Za-z0-9]/.test(v))s++;
+  bar.style.width=['0%','28%','52%','76%','100%'][s];
+  bar.style.background=['transparent','#ffaaaa','#ff6666','#cc0000','#880000'][s];
+}
+// LOGIN
+function doLogin(){
+  const em=document.getElementById('li-em').value,pw=document.getElementById('li-pw').value,err=document.getElementById('lerr');
+  if(!em||!pw){err.textContent='Please enter your email and password.';err.style.display='block';return;}
+  if(!em.includes('@')){err.textContent='Please enter a valid email address.';err.style.display='block';return;}
+  err.style.display='none';
+  document.querySelector('#ltab .btn1').style.display='none';
+  document.querySelectorAll('#ltab .fg,#ltab .chk,#ltab .forgot,#ltab .or-div,#ltab .slog').forEach(e=>e.style.display='none');
+  const suc=document.getElementById('lsuc');suc.style.display='block';
+  setTimeout(()=>document.getElementById('prog').style.width='100%',80);
+  setTimeout(()=>{
+    go('home');
+    suc.style.display='none';
+    document.querySelector('#ltab .btn1').style.display='block';
+    document.querySelectorAll('#ltab .fg,#ltab .chk,#ltab .forgot,#ltab .or-div,#ltab .slog').forEach(e=>e.style.display='');
+    document.getElementById('li-em').value='';document.getElementById('li-pw').value='';
+    document.getElementById('prog').style.width='0';
+  },3000);
+}
+// REGISTER
+function doRegister(btn){
+  if(!document.getElementById('tos').checked){alert('Please agree to the Terms of Service to create your account.');return;}
+  btn.textContent='Creating Account...';btn.disabled=true;btn.style.background='var(--muted)';
+  setTimeout(()=>{
+    btn.textContent='✦ Account Created! Welcome to Events Meets World';btn.style.background='#CC0000';
+    setTimeout(()=>{go('home');btn.textContent='Create My Account →';btn.disabled=false;btn.style.background='';},2000);
+  },1400);
+}
+</script>
+
+</body>
+</html>
